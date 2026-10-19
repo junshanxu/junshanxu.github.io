@@ -150,6 +150,12 @@ const ModelScopeIcon = ({ className = 'w-4 h-4' }: IconProps) => (
   <img src="https://modelscope.cn/favicon.ico" alt="" className={`${className} object-contain`} aria-hidden="true" />
 );
 
+const KaggleIcon = ({ className = 'w-4 h-4' }: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M7 3v18M17 8l-10 8m4-3 7 8" />
+  </svg>
+);
+
 const StarIcon = ({ className = 'h-3.5 w-3.5' }: IconProps) => (
   <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
     <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.194a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.77-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.528-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.097-.45a.75.75 0 0 1-.564-.41L8 2.694Z" />
@@ -174,7 +180,7 @@ const XIcon = ({ className = 'w-4 h-4' }: IconProps) => (
 const LanguageSummary = ({ language }: { language: 'en' | 'zh' }) => {
   const zh = language === 'zh';
   return (
-  <div className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+  <div className="academic-language-summary">
     <span>{zh ? '工作语言：中文（母语）、英语（日常交流、技术交流）、日语（基础交流）' : 'Working languages: Mandarin (native), English (daily and technical communication), Japanese (basic communication)'}</span>
   </div>
   );
@@ -184,21 +190,24 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
   <section id="education" className="academic-section animate-fade-in-up delay-400">
     <h2 className="academic-section-title">{zh ? '教育经历' : 'Education'}</h2>
     <div className="academic-education-entry">
-      <div className="academic-education-school">
+      <div className="academic-education-school academic-education-layout">
         <h3 className="text-base font-bold text-slate-900 sm:text-lg dark:text-slate-100">
           {zh ? '杭州电子科技大学' : 'Hangzhou Dianzi University'}
           <span className="mt-0.5 block text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">
             {zh ? 'Hangzhou Dianzi University' : '杭州电子科技大学'}
           </span>
         </h3>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <p className="academic-education-date">
           {zh ? '2026.09—至今' : 'Sep 2026–Present'}
+        </p>
+        <p className="academic-education-details">
+          {zh ? '硕士 · 卓越工程师学院 AI星火班' : "Master's · AI Spark Class, School of Excellence Engineers"}
         </p>
       </div>
     </div>
     <div className="academic-education-entry">
-      <div className="academic-education-school">
-        <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="academic-education-school academic-education-layout">
+        <div>
           <div className="flex items-center gap-3">
             <h3 className="text-base font-bold text-slate-900 sm:text-lg dark:text-slate-100">
               {zh ? '华北水利水电大学' : 'North China University of Water Resources and Electric Power'}
@@ -206,13 +215,15 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
             </h3>
           </div>
         </div>
-        <div className="mb-2 flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300">
-          <span>{zh ? '2022-2026 人工智能 工学学士' : '2022–2026 B.Eng. in Artificial Intelligence'} / <span className="font-medium text-blue-500">{zh ? '专业前 30%' : 'Top 30% in major'}</span></span>
+        <p className="academic-education-date">2022—2026</p>
+        <div className="academic-education-details flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>{zh ? '人工智能 · 工学学士' : 'B.Eng. in Artificial Intelligence'}</span>
+          <span className="text-sm font-medium text-blue-600 dark:text-blue-300">{zh ? '专业前 30%' : 'Top 30% in major'}</span>
           <span className="text-sm text-slate-600 dark:text-slate-400">
           {zh ? '学业优秀奖学金' : 'Academic Excellence Scholarship'}
           </span>
         </div>
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+        <p className="academic-education-coursework">
           <span className="font-medium">{zh ? '核心课程：' : 'Core coursework:'}</span> {zh ? '深度学习、机器学习、数据结构、自然语言处理' : 'Deep Learning, Machine Learning, Data Structures, and Natural Language Processing'}
         </p>
       </div>
@@ -236,38 +247,41 @@ export default function Resume() {
       <div className="academic-page min-h-screen bg-[#f5f6f8] px-3 py-5 font-sans text-gray-800 transition-colors duration-300 dark:bg-[#17191d] dark:text-gray-100 sm:px-6 sm:py-8 lg:px-8">
         <div
           lang={language === 'en' ? 'en' : 'zh-CN'}
-          className="resume-card relative mx-auto max-w-5xl overflow-hidden bg-white transition-colors duration-300 dark:bg-[#17191d]"
+          className="resume-card relative mx-auto bg-white transition-colors duration-300 dark:bg-[#17191d]"
         >
           {/* === 头部信息 === */}
-          <header id="about" className="academic-profile-header bg-white p-5 text-slate-900 transition-colors duration-300 dark:bg-[#17191d] dark:text-white sm:p-8 md:p-10">
-            <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-              <div className="flex w-full flex-col items-center gap-5 sm:flex-row sm:items-center">
+          <header id="about" className="academic-profile-header text-slate-900 dark:text-white">
+            <div className="academic-profile-identity">
                 <div
-                  className="relative aspect-[1290/1733] w-24 flex-shrink-0 select-none overflow-hidden rounded-sm ring-1 ring-slate-200 dark:ring-white/10 sm:w-28"
+                  className="academic-portrait relative aspect-[1290/1733] flex-shrink-0 select-none overflow-hidden rounded-sm ring-1 ring-slate-200 dark:ring-white/10"
                   onContextMenu={(event) => event.preventDefault()}
                 >
                   <Image
                     src="/profile.jpg"
                     alt="Xu Junshan"
                     fill
-                    sizes="(max-width: 768px) 80px, 96px"
+                    sizes="(min-width: 960px) 112px, 80px"
                     className="object-cover object-top"
                     priority
                     draggable={false}
                   />
                 </div>
-                <div className="academic-profile-copy text-center sm:text-left">
+                <div className="academic-profile-copy">
                   <h1
                     title="许君山"
-                    className="cursor-help text-4xl font-semibold text-slate-950 dark:text-white sm:text-5xl"
+                    className="cursor-help text-slate-950 dark:text-white"
                   >
                     {zh ? '许君山' : 'Xu Junshan'}
                   </h1>
-                  <LanguageSummary language={language} />
-                  <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 md:justify-start">
+                  <p className="academic-profile-name">{zh ? 'Xu Junshan' : '许君山'}</p>
+                  <p className="academic-profile-affiliation">{zh ? '杭州电子科技大学 · 硕士在读' : "Master's student · Hangzhou Dianzi University"}</p>
+                </div>
+            </div>
+            <LanguageSummary language={language} />
+            <div className="academic-profile-controls">
                     <LanguageToggle />
-                    <span className="basis-full text-xs font-semibold tracking-wide text-blue-700 dark:text-blue-300 sm:basis-auto">{zh ? '联系' : 'Contact'}</span>
-                    <nav className="flex items-center gap-1" aria-label={zh ? '联系方式' : 'Contact links'}>
+            </div>
+                    <nav className="academic-contact-links" aria-label={zh ? '联系方式' : 'Contact links'}>
                       <a
                         href="mailto:yuaiccc@aliyun.com"
                         className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-neutral-900 dark:hover:text-white"
@@ -287,6 +301,16 @@ export default function Resume() {
                         <GithubIcon className="h-5 w-5" />
                       </a>
                       <a
+                        href="https://www.kaggle.com/yuaiccc"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="academic-kaggle-link"
+                        aria-label={zh ? '打开我的 Kaggle 主页' : 'Open my Kaggle profile'}
+                        title="Kaggle · yuaiccc"
+                      >
+                        <KaggleIcon className="h-5 w-5 text-[#20beff]" />
+                      </a>
+                      <a
                         href="https://orcid.org/0009-0008-1042-8314"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -294,7 +318,7 @@ export default function Resume() {
                         aria-label="ORCID: 0009-0008-1042-8314"
                         title="ORCID: 0009-0008-1042-8314"
                       >
-                        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" className="h-5 w-5 text-[#a6ce39]" aria-hidden="true">
                           <circle cx="12" cy="12" r="12" fill="currentColor" />
                           <text x="5.2" y="16.6" fill="white" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="700">iD</text>
                         </svg>
@@ -309,8 +333,6 @@ export default function Resume() {
                       >
                         <XIcon className="h-5 w-5" />
                       </a>
-                      <WeChatContact />
-                      <FeishuContact />
                       <a
                         href="https://modelscope.cn/profile/yuaiccc"
                         target="_blank"
@@ -321,11 +343,11 @@ export default function Resume() {
                       >
                         <ModelScopeIcon className="h-5 w-5 text-[#1677ff]" />
                       </a>
+                      <div className="academic-contact-tools">
+                        <WeChatContact />
+                        <FeishuContact />
+                      </div>
                     </nav>
-                  </div>
-                </div>
-              </div>
-            </div>
             <nav className="academic-nav" aria-label={zh ? '页面导航' : 'Page navigation'}>
               {[
                 ['news', zh ? '动态' : 'News'],
@@ -336,7 +358,7 @@ export default function Resume() {
             </nav>
           </header>
 
-          <main className="academic-content space-y-10 px-5 py-7 sm:px-8 sm:py-10 md:px-12">
+          <main className="academic-content">
             <section id="news" className="academic-section">
               <h2 className="academic-section-title">{zh ? '近期动态' : 'News'}</h2>
               <ul className="academic-news-list">
@@ -349,48 +371,7 @@ export default function Resume() {
               <h2 className="academic-section-title">{zh ? '项目与开源' : 'Selected Projects'}</h2>
               <OpenSourceProjects />
               <div className="flex flex-col">
-              <div className="academic-feature-project order-2 group mb-4 rounded-lg border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5">
-                <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <h3 className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-500 dark:text-slate-100">
-                    <ProjectIcon />
-                    <span>Sparse</span>
-                  </h3>
-                  <div className="flex max-w-full flex-wrap items-center gap-2">
-                    <a
-                      href="https://github.com/junshanxu/couple-space-miniprogram"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-200 hover:text-blue-500 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-blue-400"
-                      aria-label={zh ? '在 GitHub 查看 Sparse' : 'View Sparse on GitHub'}
-                    >
-                      <GithubIcon className="h-3.5 w-3.5" />
-                      <span className="hidden sm:inline">junshanxu/couple-space-miniprogram</span>
-                    </a>
-                    <Image
-                      src="/sparse-qr.jpg"
-                      alt={zh ? 'Sparse 微信小程序二维码' : 'Sparse WeChat mini-program QR code'}
-                      width={72}
-                      height={72}
-                      className="h-14 w-14 rounded-full border border-slate-200 bg-white p-1 dark:border-slate-600"
-                    />
-                    <RepositoryActivity repository="junshanxu/couple-space-miniprogram" zh={zh} />
-                  </div>
-                </div>
-                <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-blue-500">
-                  <span className="h-2 w-2 rounded-full bg-blue-500" />
-                  <InlineTech tech="WeChat" label={zh ? '微信小程序' : 'WeChat Mini Program'} />
-                  <span aria-hidden="true">+</span>
-                  <InlineTech tech="CloudBase" label={zh ? '腾讯云 CloudBase' : 'Tencent CloudBase'} />
-                </p>
-                <ul className="ml-5 list-disc list-outside space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">云端架构与服务边界：</span>设计 CloudBase 云函数分层与 action 路由，让单一入口承接 <span className="font-bold text-blue-600 dark:text-blue-400">67 项业务操作</span>，并将数据访问映射到 <span className="font-bold text-blue-600 dark:text-blue-400">14 个集合</span>，支撑 15 个页面与功能模块。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Cloud architecture &amp; service boundaries:</span> Designed the CloudBase function layers and action router, mapping <span className="font-bold text-blue-600 dark:text-blue-400">67 business actions</span> to <span className="font-bold text-blue-600 dark:text-blue-400">14 collections</span> across 15 pages and feature modules.</>}</li>
-                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">并发与数据一致性：</span>在云函数侧基于 OPENID 校验成员身份与角色；用 <code className="rounded bg-slate-100 px-1 text-xs dark:bg-slate-800">spaceVersion</code> 乐观锁保护共享配置，并对读改写操作采用事务或条件更新，避免并发覆盖。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Concurrency &amp; consistency:</span> Validated member identity and roles from OPENID in cloud functions; protected shared configuration with <code className="rounded bg-slate-100 px-1 text-xs dark:bg-slate-800">spaceVersion</code> optimistic locking and used transactions or conditional writes for read-modify-write paths to prevent lost updates.</>}</li>
-                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">查询性能与冷启动：</span>拆分首页聚合和 30 秒轮询路径；按地点集合、fileID 复用天气与临时 URL 缓存，并将 264KB 地理数据和二维码库移出云函数冷启动加载路径。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Query performance &amp; cold starts:</span> Separated home aggregation from 30-second polling; reused weather and temporary-URL caches by location set and fileID, and moved 264KB of geo data plus the QR library off the function cold-start path.</>}</li>
-                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">安全与访问控制：</span>小程序直连 CloudBase 云函数，不暴露 HTTP 网关；通过短时且唯一的邀请码、基于 OPENID/IP 的限流，以及写入前的文本与图片内容检查控制访问和输入边界。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Security &amp; access control:</span> Kept the Mini Program on direct CloudBase function calls without exposing an HTTP gateway; bounded access and input with short-lived unique invites, OPENID/IP rate limits, and text/image checks before writes.</>}</li>
-                </ul>
-              </div>
-
-              <div className="academic-feature-project order-3 group mb-4 rounded-lg border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-neutral-700 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5">
+              <div className="academic-feature-project group mb-4 rounded-lg border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-neutral-700 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5">
                 <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center">
                   <h3 className="flex min-w-0 flex-1 items-center gap-2 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-500 dark:text-slate-100">
                     <ProjectIcon />
@@ -428,6 +409,47 @@ export default function Resume() {
                 <ul className="ml-5 list-disc list-outside space-y-2 text-sm text-gray-700 dark:text-gray-300">
                   <li>{zh ? <>将费时费力的安全教育答题流程整理成可直接运行的脚本；粘贴课程链接后自动续做未完成内容、跳过已完成部分，结束后直接展示证书，减少重复操作。</> : <>Turned the time-consuming safety-education workflow into a runnable script; it resumes unfinished content, skips completed work, and shows the certificate after the link is pasted.</>}</li>
                   <li>{zh ? <>提供 Windows、macOS、Linux 一键安装和本地运行方式；网页中展示处理进度、异常和结果，不要求使用者理解脚本细节，拿到链接即可开始。</> : <>Packaged one-step local setup for Windows, macOS, and Linux; the web UI shows progress, errors, and results so users can start from a link without understanding the script internals.</>}</li>
+                </ul>
+              </div>
+
+              <div className="academic-feature-project group mb-4 rounded-lg border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5">
+                <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <h3 className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-500 dark:text-slate-100">
+                    <ProjectIcon />
+                    <span>Sparse</span>
+                  </h3>
+                  <div className="flex max-w-full flex-wrap items-center gap-2">
+                    <a
+                      href="https://github.com/junshanxu/couple-space-miniprogram"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-200 hover:text-blue-500 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-blue-400"
+                      aria-label={zh ? '在 GitHub 查看 Sparse' : 'View Sparse on GitHub'}
+                    >
+                      <GithubIcon className="h-3.5 w-3.5" />
+                      <span>{zh ? '查看源码' : 'View source'}</span>
+                    </a>
+                    <Image
+                      src="/sparse-qr.jpg"
+                      alt={zh ? 'Sparse 微信小程序二维码' : 'Sparse WeChat mini-program QR code'}
+                      width={72}
+                      height={72}
+                      className="h-14 w-14 rounded-full border border-slate-200 bg-white p-1 dark:border-slate-600"
+                    />
+                    <RepositoryActivity repository="junshanxu/couple-space-miniprogram" zh={zh} />
+                  </div>
+                </div>
+                <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-blue-500">
+                  <span className="h-2 w-2 rounded-full bg-blue-500" />
+                  <InlineTech tech="WeChat" label={zh ? '微信小程序' : 'WeChat Mini Program'} />
+                  <span aria-hidden="true">+</span>
+                  <InlineTech tech="CloudBase" label={zh ? '腾讯云 CloudBase' : 'Tencent CloudBase'} />
+                </p>
+                <ul className="ml-5 list-disc list-outside space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">云端架构与服务边界：</span>设计 CloudBase 云函数分层与 action 路由，让单一入口承接 <span className="font-bold text-blue-600 dark:text-blue-400">67 项业务操作</span>，并将数据访问映射到 <span className="font-bold text-blue-600 dark:text-blue-400">14 个集合</span>，支撑 15 个页面与功能模块。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Cloud architecture &amp; service boundaries:</span> Designed the CloudBase function layers and action router, mapping <span className="font-bold text-blue-600 dark:text-blue-400">67 business actions</span> to <span className="font-bold text-blue-600 dark:text-blue-400">14 collections</span> across 15 pages and feature modules.</>}</li>
+                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">并发与数据一致性：</span>在云函数侧基于 OPENID 校验成员身份与角色；用 <code className="rounded bg-slate-100 px-1 text-xs dark:bg-slate-800">spaceVersion</code> 乐观锁保护共享配置，并对读改写操作采用事务或条件更新，避免并发覆盖。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Concurrency &amp; consistency:</span> Validated member identity and roles from OPENID in cloud functions; protected shared configuration with <code className="rounded bg-slate-100 px-1 text-xs dark:bg-slate-800">spaceVersion</code> optimistic locking and used transactions or conditional writes for read-modify-write paths to prevent lost updates.</>}</li>
+                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">查询性能与冷启动：</span>拆分首页聚合和 30 秒轮询路径；按地点集合、fileID 复用天气与临时 URL 缓存，并将 264KB 地理数据和二维码库移出云函数冷启动加载路径。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Query performance &amp; cold starts:</span> Separated home aggregation from 30-second polling; reused weather and temporary-URL caches by location set and fileID, and moved 264KB of geo data plus the QR library off the function cold-start path.</>}</li>
+                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">安全与访问控制：</span>小程序直连 CloudBase 云函数，不暴露 HTTP 网关；通过短时且唯一的邀请码、基于 OPENID/IP 的限流，以及写入前的文本与图片内容检查控制访问和输入边界。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Security &amp; access control:</span> Kept the Mini Program on direct CloudBase function calls without exposing an HTTP gateway; bounded access and input with short-lived unique invites, OPENID/IP rate limits, and text/image checks before writes.</>}</li>
                 </ul>
               </div>
 

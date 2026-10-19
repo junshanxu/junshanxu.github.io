@@ -330,7 +330,7 @@ export default function ResumeSearch() {
       className="sticky top-0 z-40 w-full border-b border-slate-200/70 dark:border-neutral-800/70 bg-white/80 dark:bg-[#141413]/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-[#141413]/60"
       role="search"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <div className="mx-auto max-w-[1160px] px-4 py-2.5 sm:px-6 lg:px-8">
         <div ref={containerRef} className="relative">
           <div className={`flex items-center gap-2 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-[#141413] shadow-sm focus-within:border-blue-400 dark:focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-400/20 dark:focus-within:ring-blue-500/20 transition-all ${!hasInteracted ? 'animate-[searchGlow_2.5s_ease-in-out_2]' : ''}`}>
             <svg

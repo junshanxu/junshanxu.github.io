@@ -249,7 +249,7 @@ export default function OpenSourceProjects() {
               key={project.id}
               className="academic-project-item group min-w-0 rounded-lg border border-slate-200 bg-slate-50 p-4 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5"
             >
-              <div className="mb-2 flex flex-col items-start gap-2 sm:flex-row sm:items-center">
+              <div className="academic-project-heading mb-2">
                 <button
                   type="button"
                   onClick={() =>
