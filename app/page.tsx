@@ -274,7 +274,6 @@ export default function Resume() {
                     {zh ? '许君山' : 'Xu Junshan'}
                   </h1>
                   <p className="academic-profile-name">{zh ? 'Xu Junshan' : '许君山'}</p>
-                  <p className="academic-profile-affiliation">{zh ? '杭州电子科技大学 · 硕士在读' : "Master's student · Hangzhou Dianzi University"}</p>
                 </div>
             </div>
             <LanguageSummary language={language} />

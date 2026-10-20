@@ -250,13 +250,6 @@ h1, h2 {
   letter-spacing: 0.035em;
 }
 
-.academic-profile-affiliation {
-  margin-top: 0.75rem;
-  color: var(--academic-muted);
-  font-size: 0.8rem;
-  line-height: 1.7;
-}
-
 .academic-language-summary {
   max-width: 32rem;
   color: var(--academic-muted);
