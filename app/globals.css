@@ -382,6 +382,12 @@ h1, h2 {
   scroll-margin-top: 5rem;
 }
 
+.academic-project-item,
+.academic-feature-project,
+#about {
+  scroll-margin-top: 5rem;
+}
+
 .academic-section-title {
   margin: 0 0 1rem;
   border-bottom: 1px solid var(--academic-rule);

@@ -13,6 +13,8 @@ import { fetchRepo } from '@/lib/github';
 import { useResumeLanguage } from './language';
 import { PERSON_SCHEMA, SITE_LAST_UPDATED } from './site';
 import VisitorBadge from './VisitorBadge';
+import ResumeText from './ResumeText';
+import { coreLanguages, education, news, profile, projects } from '@/data/resume-content.mjs';
 
 type IconProps = { className?: string };
 
@@ -83,13 +85,10 @@ const TECH_GROUPS: TechGroup[] = [
   {
     title: 'Core Languages',
     featured: true,
-    items: [
-      { name: 'C', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg' },
-      { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
-      { name: 'Go', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg' },
-      { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
-      { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg' },
-    ],
+    items: coreLanguages.map((name) => ({
+      name,
+      icon: `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name.toLowerCase()}/${name.toLowerCase()}-${name === 'Go' ? 'original-wordmark' : 'original'}.svg`,
+    })),
   },
 ];
 
@@ -181,7 +180,7 @@ const LanguageSummary = ({ language }: { language: 'en' | 'zh' }) => {
   const zh = language === 'zh';
   return (
   <div className="academic-language-summary">
-    <span>{zh ? '工作语言：中文（母语）、英语（日常交流、技术交流）、日语（基础交流）' : 'Working languages: Mandarin (native), English (daily and technical communication), Japanese (basic communication)'}</span>
+    <span>{zh ? profile.languagesZh : profile.languagesEn}</span>
   </div>
   );
 };
@@ -192,16 +191,16 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
     <div className="academic-education-entry">
       <div className="academic-education-school academic-education-layout">
         <h3 className="text-base font-bold text-slate-900 sm:text-lg dark:text-slate-100">
-          {zh ? '杭州电子科技大学' : 'Hangzhou Dianzi University'}
+          {zh ? education.hdu.schoolZh : education.hdu.schoolEn}
           <span className="mt-0.5 block text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">
-            {zh ? 'Hangzhou Dianzi University' : '杭州电子科技大学'}
+            {zh ? education.hdu.schoolEn : education.hdu.schoolZh}
           </span>
         </h3>
         <p className="academic-education-date">
-          {zh ? '2026.09—至今' : 'Sep 2026–Present'}
+          {zh ? education.hdu.periodZh : education.hdu.periodEn}
         </p>
         <p className="academic-education-details">
-          {zh ? '硕士 · 卓越工程师学院 AI星火班' : "Master's · AI Spark Class, School of Excellence Engineers"}
+          {zh ? education.hdu.detailsZh : education.hdu.detailsEn}
         </p>
       </div>
     </div>
@@ -210,21 +209,21 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
         <div>
           <div className="flex items-center gap-3">
             <h3 className="text-base font-bold text-slate-900 sm:text-lg dark:text-slate-100">
-              {zh ? '华北水利水电大学' : 'North China University of Water Resources and Electric Power'}
-              <span className="mt-0.5 block text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">{zh ? 'North China University of Water Resources and Electric Power（NCWU）' : '华北水利水电大学（NCWU）'}</span>
+              {zh ? education.ncwu.schoolZh : education.ncwu.schoolEn}
+              <span className="mt-0.5 block text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">{zh ? education.ncwu.schoolEn : education.ncwu.schoolZh}（NCWU）</span>
             </h3>
           </div>
         </div>
-        <p className="academic-education-date">2022—2026</p>
+        <p className="academic-education-date">{education.ncwu.period}</p>
         <div className="academic-education-details flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>{zh ? '人工智能 · 工学学士' : 'B.Eng. in Artificial Intelligence'}</span>
-          <span className="text-sm font-medium text-blue-600 dark:text-blue-300">{zh ? '专业前 30%' : 'Top 30% in major'}</span>
+          <span>{zh ? education.ncwu.degreeZh : education.ncwu.degreeEn}</span>
+          <span className="text-sm font-medium text-blue-600 dark:text-blue-300">{zh ? education.ncwu.rankZh : education.ncwu.rankEn}</span>
           <span className="text-sm text-slate-600 dark:text-slate-400">
-          {zh ? '学业优秀奖学金' : 'Academic Excellence Scholarship'}
+          {zh ? education.ncwu.awardZh : education.ncwu.awardEn}
           </span>
         </div>
         <p className="academic-education-coursework">
-          <span className="font-medium">{zh ? '核心课程：' : 'Core coursework:'}</span> {zh ? '深度学习、机器学习、数据结构、自然语言处理' : 'Deep Learning, Machine Learning, Data Structures, and Natural Language Processing'}
+          <span className="font-medium">{zh ? '核心课程：' : 'Core coursework:'}</span> {zh ? education.ncwu.coursesZh : education.ncwu.coursesEn}
         </p>
       </div>
     </div>
@@ -361,8 +360,7 @@ export default function Resume() {
             <section id="news" className="academic-section">
               <h2 className="academic-section-title">{zh ? '近期动态' : 'News'}</h2>
               <ul className="academic-news-list">
-                <li><time>2026.09</time><span>{zh ? '参加魔搭社区 × 群核科技 Supercore 空间智能开发者集训营（第二期），团队获二等奖。' : 'Won second place as a team at the ModelScope × Kujiale Supercore Spatial Intelligence Developer Camp (Season 2).'}</span></li>
-                <li><time>2026</time><span>{zh ? '作为 Cindy 核心活跃贡献者，累计贡献 25+ merged PR，多次进入官方版本贡献者名单。' : 'Contributed 25+ merged PRs to Cindy and appeared in official release contributor credits.'}</span></li>
+                {news.map((item) => <li key={item.date}><time>{item.date}</time><span>{zh ? item.zh : item.en}</span></li>)}
               </ul>
             </section>
 
@@ -370,11 +368,11 @@ export default function Resume() {
               <h2 className="academic-section-title">{zh ? '项目与开源' : 'Selected Projects'}</h2>
               <OpenSourceProjects />
               <div className="flex flex-col">
-              <div className="academic-feature-project group mb-4 rounded-lg border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-neutral-700 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5">
+              <div id="project-hdu" className="academic-feature-project group mb-4 rounded-lg border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-neutral-700 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5">
                 <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center">
                   <h3 className="flex min-w-0 flex-1 items-center gap-2 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-500 dark:text-slate-100">
                     <ProjectIcon />
-                    <span className="min-w-0 break-words">{zh ? 'HDU安全答题助手-校园项目' : 'HDU Safety Education Answer Assistant — Campus Project'}</span>
+                    <span className="min-w-0 break-words">{zh ? projects.hdu.titleZh : projects.hdu.titleEn}</span>
                   </h3>
                   <div className="flex max-w-full flex-wrap items-center gap-2">
                     <a
@@ -406,16 +404,15 @@ export default function Resume() {
                   {zh ? '辅助工具' : 'Supporting Tool'} | <InlineTech tech="Python" />
                 </p>
                 <ul className="ml-5 list-disc list-outside space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                  <li>{zh ? <>将费时费力的安全教育答题流程整理成可直接运行的脚本；粘贴课程链接后自动续做未完成内容、跳过已完成部分，结束后直接展示证书，减少重复操作。</> : <>Turned the time-consuming safety-education workflow into a runnable script; it resumes unfinished content, skips completed work, and shows the certificate after the link is pasted.</>}</li>
-                  <li>{zh ? <>提供 Windows、macOS、Linux 一键安装和本地运行方式；网页中展示处理进度、异常和结果，不要求使用者理解脚本细节，拿到链接即可开始。</> : <>Packaged one-step local setup for Windows, macOS, and Linux; the web UI shows progress, errors, and results so users can start from a link without understanding the script internals.</>}</li>
+                  {(zh ? projects.hdu.pointsZh : projects.hdu.pointsEn).map((point) => <li key={point}><ResumeText text={point} /></li>)}
                 </ul>
               </div>
 
-              <div className="academic-feature-project group mb-4 rounded-lg border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5">
+              <div id="project-sparse" className="academic-feature-project group mb-4 rounded-lg border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5">
                 <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center">
                   <h3 className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-500 dark:text-slate-100">
                     <ProjectIcon />
-                    <span>Sparse</span>
+                    <span>{zh ? projects.sparse.titleZh : projects.sparse.titleEn}</span>
                   </h3>
                   <div className="flex max-w-full flex-wrap items-center gap-2">
                     <a
@@ -445,10 +442,7 @@ export default function Resume() {
                   <InlineTech tech="CloudBase" label={zh ? '腾讯云 CloudBase' : 'Tencent CloudBase'} />
                 </p>
                 <ul className="ml-5 list-disc list-outside space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">云端架构与服务边界：</span>设计 CloudBase 云函数分层与 action 路由，让单一入口承接 <span className="font-bold text-blue-600 dark:text-blue-400">67 项业务操作</span>，并将数据访问映射到 <span className="font-bold text-blue-600 dark:text-blue-400">14 个集合</span>，支撑 15 个页面与功能模块。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Cloud architecture &amp; service boundaries:</span> Designed the CloudBase function layers and action router, mapping <span className="font-bold text-blue-600 dark:text-blue-400">67 business actions</span> to <span className="font-bold text-blue-600 dark:text-blue-400">14 collections</span> across 15 pages and feature modules.</>}</li>
-                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">并发与数据一致性：</span>在云函数侧基于 OPENID 校验成员身份与角色；用 <code className="rounded bg-slate-100 px-1 text-xs dark:bg-slate-800">spaceVersion</code> 乐观锁保护共享配置，并对读改写操作采用事务或条件更新，避免并发覆盖。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Concurrency &amp; consistency:</span> Validated member identity and roles from OPENID in cloud functions; protected shared configuration with <code className="rounded bg-slate-100 px-1 text-xs dark:bg-slate-800">spaceVersion</code> optimistic locking and used transactions or conditional writes for read-modify-write paths to prevent lost updates.</>}</li>
-                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">查询性能与冷启动：</span>拆分首页聚合和 30 秒轮询路径；按地点集合、fileID 复用天气与临时 URL 缓存，并将 264KB 地理数据和二维码库移出云函数冷启动加载路径。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Query performance &amp; cold starts:</span> Separated home aggregation from 30-second polling; reused weather and temporary-URL caches by location set and fileID, and moved 264KB of geo data plus the QR library off the function cold-start path.</>}</li>
-                  <li>{zh ? <><span className="font-bold text-slate-800 dark:text-slate-100">安全与访问控制：</span>小程序直连 CloudBase 云函数，不暴露 HTTP 网关；通过短时且唯一的邀请码、基于 OPENID/IP 的限流，以及写入前的文本与图片内容检查控制访问和输入边界。</> : <><span className="font-bold text-slate-800 dark:text-slate-100">Security &amp; access control:</span> Kept the Mini Program on direct CloudBase function calls without exposing an HTTP gateway; bounded access and input with short-lived unique invites, OPENID/IP rate limits, and text/image checks before writes.</>}</li>
+                  {(zh ? projects.sparse.pointsZh : projects.sparse.pointsEn).map((point) => <li key={point}><ResumeText text={point} /></li>)}
                 </ul>
               </div>
 

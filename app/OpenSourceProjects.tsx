@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { fetchCommitCount, fetchRepo } from '@/lib/github';
 import { useResumeLanguage } from './language';
 import RepositoryActivity from './RepositoryActivity';
+import { projects } from '@/data/resume-content.mjs';
 
 type ProjectId = 'cindy';
 
@@ -15,8 +16,6 @@ type Project = {
   summaryZh: string;
   summaryPoints?: string[];
   summaryPointsZh?: string[];
-  description: string;
-  descriptionZh: string;
   ctaLabel?: string;
   ctaLabelZh?: string;
   showTapTapBrand?: boolean;
@@ -112,26 +111,14 @@ const PROJECTS: Project[] = [
   {
     id: 'cindy',
     name: 'junshanxu/cindy',
-    href: 'https://github.com/junshanxu/cindy',
-    summary: 'Cindy is built for long-running collaboration, bringing multiple Agent harnesses, models, and tools into one task workflow and supporting collaboration, switching, and context continuity across different Harness × Model combinations.',
-    summaryZh: 'Cindy 面向长任务协作，将多个 Agent Harness、模型与工具统一到同一任务工作流中，支持不同 Harness × Model 组合之间的协作、切换与上下文连续。',
-    summaryPoints: [
-      'As a core active contributor, contributed 25+ merged PRs and was repeatedly listed in official release contributor credits; focused on Agent harnesses, model and tool calling, protocol bridges, provider compatibility, and client reliability.',
-      'Improved cross-harness session and collaboration-history compatibility; through protocol translation and context normalization, enabled task states and collaboration messages produced by different Agent runtimes to remain consumable across heterogeneous model paths.',
-      'Continuously optimized Agent Runtime and plugin infrastructure, addressing asynchronous state synchronization, race conditions, timeout recovery, session lifecycles, and cross-platform subprocess management.',
-    ],
-    summaryPointsZh: [
-      '作为核心活跃贡献者，累计贡献 25+ merged PR，多次进入官方版本贡献者名单；重点参与 Agent Harness、模型与工具调用、协议桥接、Provider 兼容与客户端可靠性建设。',
-      '完善跨 Harness 会话与协作历史兼容，通过协议转换与上下文归一化，使不同 Agent Runtime 产生的任务状态和协作消息能够在异构模型链路中继续消费。',
-      '持续优化 Agent Runtime 与插件 Infra，解决异步状态同步、竞态条件、超时恢复、Session 生命周期及跨平台子进程管理等稳定性问题。',
-    ],
-    description:
-      'Cindy is built for long-running collaboration, bringing multiple Agent harnesses, models, and tools into one task workflow and supporting collaboration, switching, and context continuity across different Harness × Model combinations.',
-    descriptionZh:
-      'Cindy 面向长任务协作，将多个 Agent Harness、模型与工具统一到同一任务工作流中，支持不同 Harness × Model 组合之间的协作、切换与上下文连续。',
+    href: projects.cindy.forkHref,
+    summary: projects.cindy.summaryEn,
+    summaryZh: projects.cindy.summaryZh,
+    summaryPoints: projects.cindy.pointsEn,
+    summaryPointsZh: projects.cindy.pointsZh,
     showTapTapBrand: true,
     downloadHref: 'https://cindy.app/download/',
-    officialHref: 'https://github.com/makecindy/cindy',
+    officialHref: projects.cindy.href,
     officialLabel: 'makecindy/cindy',
   },
 ];
@@ -157,17 +144,6 @@ const TapTapLogo = () => (
   <img src="https://www.taptap.cn/favicon.ico" alt="" className="h-4 w-4" />
 );
 
-const ChevronIcon = ({ expanded }: { expanded: boolean }) => (
-  <svg
-    className={`w-4 h-4 text-gray-400 transform transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-  >
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-  </svg>
-);
 
 const ExternalLinkIcon = () => (
   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -234,7 +210,6 @@ const RepositoryCommits = ({ projectId, count, zh }: { projectId: ProjectId; cou
 };
 
 export default function OpenSourceProjects() {
-  const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({});
   const zh = useResumeLanguage() !== 'en';
   const repositoryStarCounts = useRepositoryStarCounts();
   const commitCounts = useCommitCounts();
@@ -242,25 +217,14 @@ export default function OpenSourceProjects() {
   return (
       <div className="academic-project-list mb-4 grid gap-4">
         {PROJECTS.map((project) => {
-          const expanded = Boolean(expandedProjects[project.id]);
-
           return (
             <article
+              id={`project-${project.id}`}
               key={project.id}
               className="academic-project-item group min-w-0 rounded-lg border border-slate-200 bg-slate-50 p-4 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5"
             >
               <div className="academic-project-heading mb-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setExpandedProjects((current) => ({
-                      ...current,
-                      [project.id]: !current[project.id],
-                    }))
-                  }
-                  className="min-w-0 flex-1 cursor-pointer text-left"
-                  aria-expanded={expanded}
-                >
+                <div className="min-w-0 flex-1 text-left">
                   <div className="flex items-center gap-1">
                     <h3 className="flex items-center gap-2 truncate font-bold text-slate-900 transition-colors group-hover:text-blue-500 dark:text-slate-100">
                       <RepoIcon />
@@ -273,9 +237,8 @@ export default function OpenSourceProjects() {
                         <span className="truncate">{project.name}</span>
                       )}
                     </h3>
-                    <ChevronIcon expanded={expanded} />
                   </div>
-                </button>
+                </div>
                 {project.officialHref && (
                   <a
                     href={project.officialHref}
@@ -314,40 +277,19 @@ export default function OpenSourceProjects() {
                 </div>
               </div>
 
-              <div className={`overflow-hidden transition-all duration-300 ${expanded ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0 m-0'}`}>
-                <p className="border-t border-slate-200 pt-3 text-sm leading-relaxed text-gray-700 dark:border-slate-700 dark:text-gray-300">
-                  {zh ? project.descriptionZh : project.description}
-                </p>
-                <div className="mt-3 text-right">
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-blue-500 hover:text-blue-600 font-medium px-2 py-1 rounded bg-blue-50 dark:bg-blue-900/30 transition-colors"
-                  >
-                    {zh ? (project.ctaLabelZh ?? '在 GitHub 查看') : (project.ctaLabel ?? 'View on GitHub')} <ExternalLinkIcon />
-                  </a>
-                </div>
+              <p className="mb-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                {zh ? project.summaryZh : project.summary}
+              </p>
+              <ul className="ml-5 list-disc space-y-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                {(zh ? project.summaryPointsZh : project.summaryPoints)?.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <div className="mt-3 text-right">
+                <a href={project.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 px-2 py-1 text-xs text-blue-500 hover:text-blue-600">
+                  {zh ? '个人 Fork' : 'Personal fork'} <ExternalLinkIcon />
+                </a>
               </div>
-
-              {!expanded && (
-                project.summaryPoints && project.summaryPointsZh ? (
-                  <>
-                    <p className="mb-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300 transition-all duration-300">
-                      {zh ? project.summaryZh : project.summary}
-                    </p>
-                    <ul className="ml-5 list-disc space-y-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300 transition-all duration-300">
-                      {(zh ? project.summaryPointsZh : project.summaryPoints).map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                  </>
-                ) : (
-                  <p className="h-10 line-clamp-2 text-sm text-gray-600 dark:text-gray-300 transition-all duration-300">
-                    {zh ? project.summaryZh : project.summary}
-                  </p>
-                )
-              )}
             </article>
           );
         })}

@@ -25,8 +25,8 @@ const CONTENT_TRUNCATE: Record<'en' | 'zh', number> = { en: 180, zh: 90 };
 
 // ---- Typewriter placeholder ----
 const TYPEWRITER_EXAMPLES: Record<SearchLanguage, string[]> = {
-  en: ['RAG evaluation', 'Go agent', 'memory system', 'LangGraph', 'OCR', 'hybrid retrieval'],
-  zh: ['RAG 评测', '飞书机器人', '记忆系统', 'LangGraph', 'OCR', '混合检索'],
+  en: ['Cindy', 'Agent Harness', 'CloudBase', 'Python', 'HDU', 'protocol compatibility'],
+  zh: ['Cindy', 'AI星火班', 'CloudBase', 'Python', '安全答题助手', '协议兼容'],
 };
 
 function useTypewriter(lang: SearchLanguage, active: boolean): string {
@@ -93,6 +93,7 @@ const CATEGORY_STYLES: Record<string, string> = {
   Education: 'bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
   Capability: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
   Language: 'bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
+  News: 'bg-sky-50 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300',
 };
 
 const CATEGORY_LABEL_ZH: Record<string, string> = {
@@ -102,6 +103,7 @@ const CATEGORY_LABEL_ZH: Record<string, string> = {
   Education: '教育',
   Capability: '能力',
   Language: '语言',
+  News: '动态',
 };
 
 // UI copy, keyed by language.
@@ -129,58 +131,10 @@ function truncate(s: string, n: number): string {
   return s.length <= n ? s : s.slice(0, n).trimEnd() + '…';
 }
 
-// ---- Client-side fallback search (for GitHub Pages static export) ----
-type IndexRecord = {
-  id: string;
-  category: string;
-  link: string;
-  en: { title: string; period: string; tech: string; content: string };
-  zh: { title: string; period: string; tech: string; content: string };
-};
-
-let _indexCache: IndexRecord[] | null = null;
-
-async function loadIndex(): Promise<IndexRecord[]> {
-  if (_indexCache) return _indexCache;
-  // resume_client.json is a build-time stripped copy of resume_index.json with
-  // all embedding vectors removed (~15KB vs ~1MB). The client-side lexical
-  // fallback only needs the text fields, so importing the full vector index
-  // here would waste a megabyte of chunk on a search path that ignores vectors.
-  const data = await import('@/data/resume_client.json');
-  _indexCache = (data.default?.records ?? data.records ?? []) as IndexRecord[];
-  return _indexCache!;
-}
-
+// Static exports and API failures use the same current content and ranking.
 async function clientSideSearch(q: string, lang: SearchLanguage): Promise<SearchResult[]> {
-  const records = await loadIndex();
-  const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
-  if (tokens.length === 0) return [];
-
-  const scored = records
-    .map((r) => {
-      const fields = r[lang];
-      let score = 0;
-      for (const t of tokens) {
-        if (fields.title.toLowerCase().includes(t)) score += 3;
-        if (fields.tech.toLowerCase().includes(t)) score += 2;
-        if (fields.content.toLowerCase().includes(t)) score += 1;
-      }
-      return score > 0 ? { r, score, fields } : null;
-    })
-    .filter((x): x is NonNullable<typeof x> => x !== null)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 5);
-
-  return scored.map(({ r, score, fields }) => ({
-    id: r.id,
-    category: r.category,
-    title: fields.title,
-    period: fields.period,
-    tech: fields.tech,
-    link: r.link,
-    content: fields.content,
-    score: score / (tokens.length * 3),
-  }));
+  const { searchResume } = await import('@/lib/resume-search.mjs');
+  return searchResume(q, lang);
 }
 
 export default function ResumeSearch() {
@@ -423,8 +377,9 @@ export default function ResumeSearch() {
                     const wrapperProps = r.link
                       ? {
                           href: r.link,
-                          target: '_blank',
-                          rel: 'noopener noreferrer',
+                          target: r.link.startsWith('#') ? undefined : '_blank',
+                          rel: r.link.startsWith('#') ? undefined : 'noopener noreferrer',
+                          onClick: () => setOpen(false),
                         }
                       : {};
                     return (

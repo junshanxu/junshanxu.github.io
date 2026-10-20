@@ -1,8 +1,9 @@
+import { profile } from '@/data/resume-content.mjs';
+
 export const SITE_URL = 'https://xj3.tech';
-export const SITE_NAME = '许君山 Xu Junshan · 华北水利水电大学 AI 本科 · 个人主页';
-export const SITE_LAST_UPDATED = '2026-08-13';
-export const SITE_DESCRIPTION =
-  '许君山 (Xu Junshan)，华北水利水电大学 (NCWU) 人工智能专业本科生，拟进入杭州电子科技大学 (HDU) 攻读硕士。专注上下文感知 LLM Agent、Agentic RAG、OceanBase 混合检索、多模态记忆与 Go / Java 后端工程；开发 Feishuye（飞书叶）多模态记忆 Agent，并熟练使用 Claude Code、OpenAI Codex 等 Coding Agent。';
+export const SITE_NAME = profile.siteTitle;
+export const SITE_LAST_UPDATED = profile.updatedAt;
+export const SITE_DESCRIPTION = profile.descriptionZh;
 
 export const PERSON_SCHEMA = {
   '@context': 'https://schema.org',
@@ -15,10 +16,9 @@ export const PERSON_SCHEMA = {
   url: SITE_URL,
   image: `${SITE_URL}/profile.jpg`,
   jobTitle: 'AI Application Developer / Backend Engineer',
-  description:
-    'AI undergraduate at North China University of Water Resources and Electric Power and incoming postgraduate at Hangzhou Dianzi University, focused on context-aware LLM agents, Agentic RAG, multimodal memory, and Go / Java backend engineering.',
+  description: profile.descriptionEn,
   disambiguatingDescription:
-    'Software engineer and AI undergraduate based in China. Not affiliated with any homonymous academic researcher.',
+    "Software engineer and master's student at Hangzhou Dianzi University, based in China. Not affiliated with any homonymous academic researcher.",
   nationality: 'Chinese',
   alumniOf: [
     {

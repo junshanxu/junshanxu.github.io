@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import indexData from '@/data/resume_index.json';
+import { searchResume, semanticPool } from '@/lib/resume-search.mjs';
 
 // Runs on Vercel Node runtime so `import` of the pre-built index bundles the
 // JSON into the function payload (no filesystem read at cold start).
@@ -36,10 +37,10 @@ type Index = {
 const INDEX = indexData as unknown as Index;
 
 // Pre-normalize both language pools once so /search is just a dot product.
-type NormRecord = { record: Record; norm: number[] };
+type NormRecord = { record: ReturnType<typeof semanticPool>[number]['record']; norm: number[] };
 const POOLS: Readonly<{ en: NormRecord[]; zh: NormRecord[] }> = {
-  en: INDEX.records.map((r) => ({ record: r, norm: normalize(r.en.embedding) })),
-  zh: INDEX.records.map((r) => ({ record: r, norm: normalize(r.zh.embedding) })),
+  en: semanticPool(INDEX, 'en').map(({ record, vector }) => ({ record, norm: normalize(vector) })),
+  zh: semanticPool(INDEX, 'zh').map(({ record, vector }) => ({ record, norm: normalize(vector) })),
 };
 
 function normalize(vec: number[]): number[] {
@@ -143,7 +144,9 @@ async function embedQuery(query: string, apiKey: string): Promise<number[]> {
   const json = await res.json();
   const rawVec = json?.data?.[0]?.embedding;
   const vec = Array.isArray(rawVec?.[0]) ? rawVec[0] : rawVec;
-  if (!Array.isArray(vec)) throw new Error('unexpected Ark embeddings response shape');
+  if (!Array.isArray(vec) || vec.length !== INDEX.dimensions || !vec.every(Number.isFinite)) {
+    throw new Error('unexpected Ark embeddings response shape or dimension');
+  }
   return vec;
 }
 
@@ -171,20 +174,14 @@ export async function GET(request: NextRequest) {
     );
   }
   const pool = POOLS[lang];
-  if (pool.length === 0) {
-    return NextResponse.json(
-      { error: 'index is empty — run `npm run build:index` first' },
-      { status: 503 },
-    );
-  }
-
+  const lexical = searchResume(query, lang, topK);
+  const lexicalResponse = () => NextResponse.json(
+    { query, lang, mode: 'lexical', model: null, results: lexical },
+    { headers: { 'Cache-Control': 'no-store' } },
+  );
   const apiKey = process.env.ARK_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json(
-      { error: 'server missing ARK_API_KEY env var' },
-      { status: 500 },
-    );
-  }
+  // Search stays current and available without a paid embedding call or key.
+  if (!apiKey || pool.length === 0) return lexicalResponse();
 
   // Reuse the normalized query vector if a warm instance has seen this exact
   // query before — skips the remote embedding round-trip entirely.
@@ -195,11 +192,8 @@ export async function GET(request: NextRequest) {
     let queryVec: number[];
     try {
       queryVec = await embedQuery(query, apiKey);
-    } catch (err) {
-      return NextResponse.json(
-        { error: err instanceof Error ? err.message : 'embed failed' },
-        { status: 502 },
-      );
+    } catch {
+      return lexicalResponse();
     }
     q = normalize(queryVec);
     cacheSet(query, q);
@@ -215,18 +209,23 @@ export async function GET(request: NextRequest) {
       tech: fields.tech,
       link: record.link,
       content: fields.content,
-      score: dot(q, norm),
+      score: Math.max(0, dot(q, norm)) * 0.25,
     };
   });
-  scored.sort((a, b) => b.score - a.score);
+  const combined = new Map(scored.map((result) => [result.id, result]));
+  for (const result of lexical) {
+    combined.set(result.id, { ...result, score: result.score * 0.75 + (combined.get(result.id)?.score ?? 0) });
+  }
+  const results = [...combined.values()].sort((a, b) => b.score - a.score).slice(0, topK);
 
   return NextResponse.json(
     {
       query,
       lang,
       cached,
+      mode: 'hybrid',
       model: INDEX.model,
-      results: scored.slice(0, topK),
+      results,
     },
     { headers: { 'Cache-Control': 'no-store' } },
   );

@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { profile, projects } from '../data/resume-content.mjs';
+import { resumeRecords, searchResume, semanticPool } from '../lib/resume-search.mjs';
+
+test('metadata identifies a current HDU master student', () => {
+  assert.match(profile.siteTitle, /杭州电子科技大学硕士/);
+  assert.doesNotMatch(profile.descriptionZh + profile.descriptionEn, /拟进入|拟入学|incoming|undergraduate/i);
+  assert.match(profile.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(profile.updatedAt >= '2026-10-20');
+});
+
+test('Chinese education search returns current program wording', () => {
+  for (const query of ['杭州电子科技大学', '杭电', 'AI星火班', '硕士']) {
+    const result = searchResume(query, 'zh')[0];
+    assert.equal(result?.id, 'edu-hdu', query);
+    assert.match(result.content, /硕士 · 卓越工程师学院 AI星火班/);
+    assert.doesNotMatch(JSON.stringify(result), /拟入学|预计/);
+  }
+});
+
+test('English education search uses the same current program', () => {
+  for (const query of ['Hangzhou Dianzi', 'AI Spark Class']) {
+    assert.equal(searchResume(query, 'en')[0]?.id, 'edu-hdu');
+  }
+});
+
+test('current projects and their contributions are searchable in both languages', () => {
+  for (const lang of ['en', 'zh']) {
+    assert.equal(searchResume('Cindy', lang)[0]?.id, 'proj-cindy');
+    assert.equal(searchResume('Sparse', lang)[0]?.id, 'proj-sparse');
+    assert.equal(searchResume('spaceVersion', lang)[0]?.id, 'proj-sparse');
+  }
+  assert.equal(searchResume('安全答题助手', 'zh')[0]?.id, 'proj-hdu');
+  assert.match(searchResume('Cindy', 'zh')[0].content, /25\+ merged PR/);
+  assert.ok(searchResume('Cindy', 'zh')[0].content.includes(projects.cindy.pointsZh.at(-1)));
+});
+
+test('empty, unrelated, and retired-only terms do not return arbitrary old claims', () => {
+  for (const query of ['', '  ', 'SillyTavern', 'nonexistent-xyz', 'Sparse unrelated-xyz']) {
+    assert.deepEqual(searchResume(query, 'zh'), []);
+  }
+  assert.ok(searchResume('Cindy', 'en', 1).length <= 1);
+});
+
+test('stale, malformed, and wrong-dimension vectors are rejected', () => {
+  const current = resumeRecords.find((record) => record.id === 'edu-hdu');
+  const makeIndex = (embedding = [1, 0], content = current.zh.content) => ({
+    dimensions: 2,
+    records: [{ ...current, zh: { ...current.zh, content, embedding } }],
+  });
+  assert.equal(semanticPool(makeIndex(), 'zh').length, 1);
+  assert.equal(semanticPool(makeIndex([1, 0], '拟入学硕士研究生'), 'zh').length, 0);
+  assert.equal(semanticPool(makeIndex([1]), 'zh').length, 0);
+  assert.equal(semanticPool(makeIndex([NaN, 0]), 'zh').length, 0);
+  assert.equal(semanticPool({ dimensions: 2, records: [] }, 'zh').length, 0);
+});
