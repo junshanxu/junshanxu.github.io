@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import indexData from '@/data/resume_index.json';
-import { searchResume, semanticPool } from '@/lib/resume-search.mjs';
+import { searchResume, semanticPool, rankSearchResults } from '@/lib/resume-search.mjs';
 
 // Runs on Vercel Node runtime so `import` of the pre-built index bundles the
 // JSON into the function payload (no filesystem read at cold start).
@@ -209,14 +209,10 @@ export async function GET(request: NextRequest) {
       tech: fields.tech,
       link: record.link,
       content: fields.content,
-      score: Math.max(0, dot(q, norm)) * 0.25,
+      score: dot(q, norm),
     };
   });
-  const combined = new Map(scored.map((result) => [result.id, result]));
-  for (const result of lexical) {
-    combined.set(result.id, { ...result, score: result.score * 0.75 + (combined.get(result.id)?.score ?? 0) });
-  }
-  const results = [...combined.values()].sort((a, b) => b.score - a.score).slice(0, topK);
+  const results = rankSearchResults(query, lang, scored, topK);
 
   return NextResponse.json(
     {

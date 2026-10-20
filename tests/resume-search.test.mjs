@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { profile, projects } from '../data/resume-content.mjs';
-import { resumeRecords, searchResume, semanticPool } from '../lib/resume-search.mjs';
+import { resumeRecords, searchResume, semanticPool, rankSearchResults } from '../lib/resume-search.mjs';
 
 test('metadata identifies a current HDU master student', () => {
   assert.match(profile.siteTitle, /杭州电子科技大学硕士/);
@@ -54,4 +54,12 @@ test('stale, malformed, and wrong-dimension vectors are rejected', () => {
   assert.equal(semanticPool(makeIndex([1]), 'zh').length, 0);
   assert.equal(semanticPool(makeIndex([NaN, 0]), 'zh').length, 0);
   assert.equal(semanticPool({ dimensions: 2, records: [] }, 'zh').length, 0);
+});
+
+test('exact project names outrank a same-name news item in hybrid search', () => {
+  const candidates = resumeRecords.filter((record) => ['proj-cindy', 'news-1'].includes(record.id));
+  for (const lang of ['en', 'zh']) {
+    const semantic = candidates.map((record) => ({ id: record.id, category: record.category, link: record.link, ...record[lang], score: record.id === 'news-1' ? 1 : 0 }));
+    assert.equal(rankSearchResults('Cindy', lang, semantic)[0].id, 'proj-cindy');
+  }
 });
