@@ -2,7 +2,7 @@
 // Keep factual content here so a page edit cannot leave an older search copy.
 export const profile = {
   updatedAt: '2026-10-22',
-  siteTitle: '许君山 Xu Junshan · 杭州电子科技大学硕士 · 个人主页',
+  siteTitle: 'Xu Junshan',
   descriptionZh: '许君山 (Xu Junshan)，杭州电子科技大学卓越工程师学院 AI星火班硕士研究生，华北水利水电大学人工智能工学学士。参与 Cindy 开源贡献，关注 AI Agent、模型与工具调用、协议兼容和后端工程。个人主页展示项目、开源贡献、教育经历与联系方式。',
   descriptionEn: "Master's student in the AI Spark Class at the School of Excellence Engineers, Hangzhou Dianzi University, with a B.Eng. in Artificial Intelligence from North China University of Water Resources and Electric Power. Open-source contributor to Cindy, working on AI agents, model and tool calling, protocol compatibility, and backend engineering.",
   languagesZh: '工作语言：中文（母语）、英语（日常交流、技术交流）、日语（基础交流）',

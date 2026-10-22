@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { education, profile, projects } from '../data/resume-content.mjs';
 import { resumeRecords, searchResume, semanticPool, rankSearchResults } from '../lib/resume-search.mjs';
 
-test('metadata identifies a current HDU master student', () => {
-  assert.match(profile.siteTitle, /杭州电子科技大学硕士/);
+test('metadata uses the concise site title while preserving the current identity in its description', () => {
+  assert.equal(profile.siteTitle, 'Xu Junshan');
+  assert.match(profile.descriptionZh, /杭州电子科技大学.*硕士研究生/);
   assert.doesNotMatch(profile.descriptionZh + profile.descriptionEn, /拟进入|拟入学|incoming|undergraduate/i);
   assert.match(profile.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(profile.updatedAt >= '2026-10-20');
