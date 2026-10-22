@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { profile, projects } from '../data/resume-content.mjs';
+import { education, profile, projects } from '../data/resume-content.mjs';
 import { resumeRecords, searchResume, semanticPool, rankSearchResults } from '../lib/resume-search.mjs';
 
 test('metadata identifies a current HDU master student', () => {
@@ -22,6 +22,20 @@ test('Chinese education search returns current program wording', () => {
 test('English education search uses the same current program', () => {
   for (const query of ['Hangzhou Dianzi', 'AI Spark Class']) {
     assert.equal(searchResume(query, 'en')[0]?.id, 'edu-hdu');
+  }
+});
+
+test('master coursework and precise undergraduate dates stay synchronized with search', () => {
+  assert.equal(education.hdu.coursesZh, '人工智能与模式识别、人工智能工程实训（大模型）、优化理论');
+  assert.equal(education.ncwu.period, '2022.9—2026.6');
+  for (const query of ['人工智能与模式识别', '人工智能工程实训', '优化理论']) {
+    const result = searchResume(query, 'zh')[0];
+    assert.equal(result?.id, 'edu-hdu', query);
+    assert.ok(result.content.includes(education.hdu.coursesZh));
+  }
+  assert.equal(searchResume('Optimization Theory', 'en')[0]?.id, 'edu-hdu');
+  for (const language of ['zh', 'en']) {
+    assert.equal(resumeRecords.find((record) => record.id === 'edu-ncwu')[language].period, education.ncwu.period);
   }
 });
 

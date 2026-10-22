@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import FeishuContact from './FeishuContact';
 import GitHubCloneCount from './GitHubCloneCount';
 import LanguageToggle from './LanguageToggle';
+import { ThemeToggle } from './ThemeToggle';
 import OpenSourceProjects from './OpenSourceProjects';
 import RepositoryActivity from './RepositoryActivity';
 import ScrollProgress from './ScrollProgress';
@@ -202,6 +203,9 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
         <p className="academic-education-details">
           {zh ? education.hdu.detailsZh : education.hdu.detailsEn}
         </p>
+        <p className="academic-education-coursework">
+          <span className="font-medium">{zh ? '核心课程：' : 'Core coursework:'}</span> {zh ? education.hdu.coursesZh : education.hdu.coursesEn}
+        </p>
       </div>
     </div>
     <div className="academic-education-entry">
@@ -277,7 +281,8 @@ export default function Resume() {
             </div>
             <LanguageSummary language={language} />
             <div className="academic-profile-controls">
-                    <LanguageToggle />
+              <LanguageToggle />
+              <ThemeToggle />
             </div>
                     <nav className="academic-contact-links" aria-label={zh ? '联系方式' : 'Contact links'}>
                       <a

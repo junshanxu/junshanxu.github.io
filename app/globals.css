@@ -257,11 +257,44 @@ h1, h2 {
   line-height: 1.8;
 }
 
+.academic-profile-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .academic-profile-controls > div {
   border: 0;
   padding: 0;
   background: transparent;
   box-shadow: none;
+}
+
+.academic-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0 0.4rem;
+  border-radius: 0.5rem;
+  color: var(--academic-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms, background-color 150ms;
+}
+
+.academic-theme-toggle:hover {
+  color: var(--academic-link);
+  background: color-mix(in srgb, var(--academic-link) 8%, transparent);
+}
+
+.academic-theme-toggle:focus-visible {
+  outline: 2px solid var(--academic-link);
+  outline-offset: 3px;
 }
 
 .academic-contact-links {
@@ -700,6 +733,11 @@ h1, h2 {
 
   .academic-profile-header {
     gap: 1rem;
+  }
+
+  .academic-language-summary,
+  .academic-profile-controls {
+    grid-column: 1 / -1;
   }
 
   .academic-profile-copy h1 {
