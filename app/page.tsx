@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import AcademicRankMeter from './AcademicRankMeter';
+import AcademicRankValue from './AcademicRankValue';
 import FeishuContact from './FeishuContact';
 import GitHubCloneCount from './GitHubCloneCount';
 import LanguageToggle from './LanguageToggle';
@@ -222,7 +222,7 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
         <p className="academic-education-date">{education.ncwu.period}</p>
         <div className="academic-education-details flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>{zh ? education.ncwu.degreeZh : education.ncwu.degreeEn}</span>
-          <AcademicRankMeter value={education.ncwu.rankValue} label={zh ? education.ncwu.rankZh : education.ncwu.rankEn} />
+          <AcademicRankValue value={education.ncwu.rankValue} label={zh ? education.ncwu.rankZh : education.ncwu.rankEn} />
           <span className="text-sm text-slate-600 dark:text-slate-400">
           {zh ? education.ncwu.awardZh : education.ncwu.awardEn}
           </span>
@@ -354,15 +354,17 @@ export default function Resume() {
                     </nav>
             <nav className="academic-nav" aria-label={zh ? '页面导航' : 'Page navigation'}>
               {[
+                ['education', zh ? '教育' : 'Education'],
                 ['news', zh ? '动态' : 'News'],
                 ['projects', zh ? '项目' : 'Projects'],
-                ['education', zh ? '教育' : 'Education'],
                 ['skills', zh ? '技能' : 'Skills'],
               ].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
             </nav>
           </header>
 
           <main className="academic-content">
+            <EducationSection zh={zh} />
+
             <section id="news" className="academic-section">
               <h2 className="academic-section-title">{zh ? '近期动态' : 'News'}</h2>
               <ul className="academic-news-list">
@@ -454,9 +456,6 @@ export default function Resume() {
 
               </div>
             </section>
-
-            <EducationSection zh={zh} />
-
             <section id="skills" className="academic-section animate-fade-in-up delay-300">
               <h2 className="academic-section-title">{zh ? '技能' : 'Skills'}</h2>
               <div className="academic-skills space-y-4 rounded-lg border border-gray-200 bg-slate-50 p-5 dark:border-neutral-800 dark:bg-[#17191d]">
