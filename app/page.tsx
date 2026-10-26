@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import AcademicRankMeter from './AcademicRankMeter';
 import FeishuContact from './FeishuContact';
 import GitHubCloneCount from './GitHubCloneCount';
 import LanguageToggle from './LanguageToggle';
@@ -221,7 +222,7 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
         <p className="academic-education-date">{education.ncwu.period}</p>
         <div className="academic-education-details flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>{zh ? education.ncwu.degreeZh : education.ncwu.degreeEn}</span>
-          <span className="text-sm font-medium text-blue-600 dark:text-blue-300">{zh ? education.ncwu.rankZh : education.ncwu.rankEn}</span>
+          <AcademicRankMeter value={education.ncwu.rankValue} label={zh ? education.ncwu.rankZh : education.ncwu.rankEn} />
           <span className="text-sm text-slate-600 dark:text-slate-400">
           {zh ? education.ncwu.awardZh : education.ncwu.awardEn}
           </span>

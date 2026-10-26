@@ -1,10 +1,10 @@
 // Shared by the visible resume, metadata, and both search paths.
 // Keep factual content here so a page edit cannot leave an older search copy.
 export const profile = {
-  updatedAt: '2026-10-22',
+  updatedAt: '2026-10-26',
   siteTitle: 'Xu Junshan',
-  descriptionZh: '许君山 (Xu Junshan)，杭州电子科技大学卓越工程师学院 AI星火班硕士研究生，华北水利水电大学人工智能工学学士。参与 Cindy 开源贡献，关注 AI Agent、模型与工具调用、协议兼容和后端工程。个人主页展示项目、开源贡献、教育经历与联系方式。',
-  descriptionEn: "Master's student in the AI Spark Class at the School of Excellence Engineers, Hangzhou Dianzi University, with a B.Eng. in Artificial Intelligence from North China University of Water Resources and Electric Power. Open-source contributor to Cindy, working on AI agents, model and tool calling, protocol compatibility, and backend engineering.",
+  descriptionZh: '许君山 (Xu Junshan)，杭州电子科技大学卓越工程师学院硕士研究生，华北水利水电大学人工智能工学学士。参与 Cindy 开源贡献，关注 AI Agent、模型与工具调用、协议兼容和后端工程。个人主页展示项目、开源贡献、教育经历与联系方式。',
+  descriptionEn: "Master's student at the School of Excellence Engineers, Hangzhou Dianzi University, with a B.Eng. in Artificial Intelligence from North China University of Water Resources and Electric Power. Open-source contributor to Cindy, working on AI agents, model and tool calling, protocol compatibility, and backend engineering.",
   languagesZh: '工作语言：中文（母语）、英语（日常交流、技术交流）、日语（基础交流）',
   languagesEn: 'Working languages: Mandarin (native), English (daily and technical communication), Japanese (basic communication)',
 };
@@ -15,8 +15,8 @@ export const education = {
     schoolEn: 'Hangzhou Dianzi University',
     periodZh: '2026.09—至今',
     periodEn: 'Sep 2026–Present',
-    detailsZh: '硕士 · 卓越工程师学院 AI星火班',
-    detailsEn: "Master's · AI Spark Class, School of Excellence Engineers",
+    detailsZh: '硕士 · 卓越工程师学院',
+    detailsEn: "Master's · School of Excellence Engineers",
     coursesZh: '人工智能与模式识别、人工智能工程实训（大模型）、优化理论',
     coursesEn: 'Artificial Intelligence and Pattern Recognition, AI Engineering Practicum (Large Models), and Optimization Theory',
   },
@@ -28,10 +28,11 @@ export const education = {
     degreeEn: 'B.Eng. in Artificial Intelligence',
     rankZh: '专业前 30%',
     rankEn: 'Top 30% in major',
+    rankValue: 30,
     awardZh: '学业优秀奖学金',
     awardEn: 'Academic Excellence Scholarship',
-    coursesZh: '深度学习、机器学习、数据结构、自然语言处理',
-    coursesEn: 'Deep Learning, Machine Learning, Data Structures, and Natural Language Processing',
+    coursesZh: '深度学习、机器学习、线性代数、自然语言处理',
+    coursesEn: 'Deep Learning, Machine Learning, Linear Algebra, and Natural Language Processing',
   },
 };
 
