@@ -1,7 +1,7 @@
 // Shared by the visible resume, metadata, and both search paths.
 // Keep factual content here so a page edit cannot leave an older search copy.
 export const profile = {
-  updatedAt: '2026-10-26',
+  updatedAt: '2026-10-27',
   siteTitle: 'Xu Junshan',
   descriptionZh: '许君山 (Xu Junshan)，杭州电子科技大学卓越工程师学院硕士研究生，华北水利水电大学人工智能工学学士。参与 Cindy 开源贡献，关注 AI Agent、模型与工具调用、协议兼容和后端工程。个人主页展示项目、开源贡献、教育经历与联系方式。',
   descriptionEn: "Master's student at the School of Excellence Engineers, Hangzhou Dianzi University, with a B.Eng. in Artificial Intelligence from North China University of Water Resources and Electric Power. Open-source contributor to Cindy, working on AI agents, model and tool calling, protocol compatibility, and backend engineering.",
@@ -76,20 +76,20 @@ export const projects = {
     titleZh: 'Sparse',
     titleEn: 'Sparse',
     href: 'https://github.com/junshanxu/couple-space-miniprogram',
-    tech: 'WeChat Mini Program · 微信小程序 · Tencent CloudBase · 腾讯云',
+    tech: 'WeChat Mini Program · Tencent CloudBase · FFN/MoE-inspired routing',
     summaryZh: '',
     summaryEn: '',
     pointsZh: [
-      '**云端架构与服务边界：**设计 CloudBase 云函数分层与 action 路由，让单一入口承接 **67 项业务操作**，并将数据访问映射到 **14 个集合**，支撑 15 个页面与功能模块。',
-      '**并发与数据一致性：**在云函数侧基于 OPENID 校验成员身份与角色；用 `spaceVersion` 乐观锁保护共享配置，并对读改写操作采用事务或条件更新，避免并发覆盖。',
-      '**查询性能与冷启动：**拆分首页聚合和 30 秒轮询路径；按地点集合、fileID 复用天气与临时 URL 缓存，并将 264KB 地理数据和二维码库移出云函数冷启动加载路径。',
-      '**安全与访问控制：**小程序直连 CloudBase 云函数，不暴露 HTTP 网关；通过短时且唯一的邀请码、基于 OPENID/IP 的限流，以及写入前的文本与图片内容检查控制访问和输入边界。',
+      '**情侣共享空间：**围绕两人日常互动提供虚拟请求、私密留言、共同清单、每周回顾、纪念日与倒计时、宠物互动，以及自选地点天气等功能。',
+      '**配对与隐私：**使用 30 分钟有效的六位邀请码建立配对；空间数据由 CloudBase 云函数基于微信 `OPENID` 再验证双方身份，不提供陌生人搜索或普通客户端直读。',
+      '**共享状态：**共同资料、纪念日等设置携带 `spaceVersion` 版本号，降低双方同时编辑时的覆盖风险；互动与清单按情侣空间归属组织。',
+      '**实现方式：**原生微信小程序通过 `wx.cloud.callFunction` 直连 CloudBase 文档数据库与 `couple` 云函数，不依赖自建 HTTP 服务。',
     ],
     pointsEn: [
-      '**Cloud architecture & service boundaries:** Designed the CloudBase function layers and action router, mapping **67 business actions** to **14 collections** across 15 pages and feature modules.',
-      '**Concurrency & consistency:** Validated member identity and roles from OPENID in cloud functions; protected shared configuration with `spaceVersion` optimistic locking and used transactions or conditional writes for read-modify-write paths to prevent lost updates.',
-      '**Query performance & cold starts:** Separated home aggregation from 30-second polling; reused weather and temporary-URL caches by location set and fileID, and moved 264KB of geo data plus the QR library off the function cold-start path.',
-      '**Security & access control:** Kept the Mini Program on direct CloudBase function calls without exposing an HTTP gateway; bounded access and input with short-lived unique invites, OPENID/IP rate limits, and text/image checks before writes.',
+      '**Couple shared space:** A Mini Program for two people’s everyday interactions: virtual requests, private messages, shared lists, weekly recaps, anniversaries and countdowns, pet interactions, and weather for selected places.',
+      '**Pairing & privacy:** A six-digit invite code, valid for 30 minutes, establishes a pair; CloudBase functions revalidate both members with WeChat `OPENID`, without stranger search or ordinary client-side direct reads.',
+      '**Shared state:** Shared profiles and anniversaries carry a `spaceVersion` to reduce overwrite risk during concurrent editing; interactions and lists are organized by couple space.',
+      '**Implementation:** A native WeChat Mini Program calls the CloudBase document database and the `couple` cloud function through `wx.cloud.callFunction`, without a self-hosted HTTP service.',
     ],
   },
 };

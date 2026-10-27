@@ -55,6 +55,10 @@ test('current projects and their contributions are searchable in both languages'
   assert.equal(searchResume('安全答题助手', 'zh')[0]?.id, 'proj-hdu');
   assert.match(searchResume('Cindy', 'zh')[0].content, /25\+ merged PR/);
   assert.ok(searchResume('Cindy', 'zh')[0].content.includes(projects.cindy.pointsZh.at(-1)));
+  const sparse = searchResume('情侣共享空间', 'zh')[0];
+  assert.equal(sparse?.id, 'proj-sparse');
+  assert.match(sparse.content, /30 分钟有效的六位邀请码/);
+  assert.doesNotMatch(sparse.content, /67 项业务操作|14 个集合/);
 });
 
 test('empty, unrelated, and retired-only terms do not return arbitrary old claims', () => {

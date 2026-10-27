@@ -448,6 +448,7 @@ export default function Resume() {
                   <InlineTech tech="WeChat" label={zh ? '微信小程序' : 'WeChat Mini Program'} />
                   <span aria-hidden="true">+</span>
                   <InlineTech tech="CloudBase" label={zh ? '腾讯云 CloudBase' : 'Tencent CloudBase'} />
+                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{zh ? '· 灵感源自 FFN/MoE' : '· FFN/MoE-inspired'}</span>
                 </p>
                 <ul className="ml-5 list-disc list-outside space-y-2 text-sm text-gray-700 dark:text-gray-300">
                   {(zh ? projects.sparse.pointsZh : projects.sparse.pointsEn).map((point) => <li key={point}><ResumeText text={point} /></li>)}
