@@ -194,9 +194,9 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
       <div className="academic-education-school academic-education-layout">
         <h3 className="text-base font-bold text-slate-900 sm:text-lg dark:text-slate-100">
           {zh ? education.hdu.schoolZh : education.hdu.schoolEn}
-          <span className="mt-0.5 block text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">
-            {zh ? education.hdu.schoolEn : education.hdu.schoolZh}
-          </span>
+          {zh && <span className="mt-0.5 block text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">
+            {education.hdu.schoolEn}
+          </span>}
         </h3>
         <p className="academic-education-date">
           {zh ? education.hdu.periodZh : education.hdu.periodEn}
@@ -215,7 +215,7 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
           <div className="flex items-center gap-3">
             <h3 className="text-base font-bold text-slate-900 sm:text-lg dark:text-slate-100">
               {zh ? education.ncwu.schoolZh : education.ncwu.schoolEn}
-              <span className="mt-0.5 block text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">{zh ? education.ncwu.schoolEn : education.ncwu.schoolZh}（NCWU）</span>
+              {zh && <span className="mt-0.5 block text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">{education.ncwu.schoolEn} (NCWU)</span>}
             </h3>
           </div>
         </div>
