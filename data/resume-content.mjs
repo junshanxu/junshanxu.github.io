@@ -96,9 +96,24 @@ export const projects = {
 
 export const news = [
   {
+    date: '2026.11',
+    zh: '嘉兴 · 计划参加世界互联网大会。',
+    en: 'Jiaxing · Plan to attend the World Internet Conference.',
+  },
+  {
+    date: '2026.09',
+    zh: '上海 · 参加 INCLUSION·外滩大会。',
+    en: 'Shanghai · Attended the INCLUSION Conference on the Bund.',
+  },
+  {
     date: '2026.09',
     zh: '参加魔搭社区 × 群核科技 Supercore 空间智能开发者集训营（第二期），团队获二等奖。',
     en: 'Won second place as a team at the ModelScope × Kujiale Supercore Spatial Intelligence Developer Camp (Season 2).',
+  },
+  {
+    date: '2026.07',
+    zh: '上海 · 参加世界人工智能大会 WAIC 2026。',
+    en: 'Shanghai · Attended the World Artificial Intelligence Conference (WAIC 2026).',
   },
   {
     date: '2026',

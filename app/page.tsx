@@ -368,7 +368,7 @@ export default function Resume() {
             <section id="news" className="academic-section">
               <h2 className="academic-section-title">{zh ? '近期动态' : 'News'}</h2>
               <ul className="academic-news-list">
-                {news.map((item) => <li key={item.date}><time>{item.date}</time><span>{zh ? item.zh : item.en}</span></li>)}
+                {news.map((item) => <li key={`${item.date}-${item.en}`}><time>{item.date}</time><span>{zh ? item.zh : item.en}</span></li>)}
               </ul>
             </section>
 
