@@ -82,7 +82,8 @@ test('stale, malformed, and wrong-dimension vectors are rejected', () => {
 });
 
 test('exact project names outrank a same-name news item in hybrid search', () => {
-  const candidates = resumeRecords.filter((record) => record.id === 'proj-cindy' || (record.category === 'News' && record.en.title.includes('Cindy')));
+  const project = resumeRecords.find((record) => record.id === 'proj-cindy');
+  const candidates = [project, { ...project, id: 'news-fixture', category: 'News', link: '#news' }];
   for (const lang of ['en', 'zh']) {
     const semantic = candidates.map((record) => ({ id: record.id, category: record.category, link: record.link, ...record[lang], score: record.category === 'News' ? 1 : 0 }));
     assert.equal(rankSearchResults('Cindy', lang, semantic)[0].id, 'proj-cindy');
