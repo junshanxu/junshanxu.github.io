@@ -97,8 +97,8 @@ export const projects = {
 export const news = [
   {
     date: '2026.11',
-    zh: '嘉兴 · 计划参加世界互联网大会。',
-    en: 'Jiaxing · Plan to attend the World Internet Conference.',
+    zh: '嘉兴 · 参加世界互联网大会乌镇峰会·人工智能@未来咖荟。',
+    en: 'Jiaxing · Attended the World Internet Conference Wuzhen Summit · AI@Future Café.',
   },
   {
     date: '2026.09',
