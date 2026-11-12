@@ -29,82 +29,75 @@ const PROJECT_REPOSITORIES: Record<ProjectId, string> = {
 };
 
 const CACHED_PROJECT_METRICS: Record<ProjectId, { stars: number; commits: number }> = {
-  // Updated when this page is published. These values remain visible when a
-  // visitor cannot reach GitHub, then the client refreshes them when it can.
-  cindy: { stars: 2312, commits: 26 },
+  // Shown only until the first live response arrives, and kept if GitHub is unreachable.
+  cindy: { stars: 9931, commits: 27 },
 };
+
+const METRICS_REFRESH_MS = 15_000;
 
 const repositoryStarsUrl = (repository: string) => `https://github.com/${repository}/stargazers`;
 
 const commitsUrl = (repository: string) =>
   `https://github.com/${repository}/commits?author=junshanxu`;
 
-const useRepositoryStarCounts = () => {
-  const [counts, setCounts] = useState<Partial<Record<ProjectId, number>>>(() =>
-    Object.fromEntries(
-      (Object.keys(PROJECT_REPOSITORIES) as ProjectId[]).map((id) => [id, CACHED_PROJECT_METRICS[id].stars]),
-    ),
-  );
+const useRepositoryMetrics = () => {
+  const [metrics, setMetrics] = useState(CACHED_PROJECT_METRICS);
 
   useEffect(() => {
     const controller = new AbortController();
+    let timer = 0;
 
-    const loadCounts = async () => {
-      // Shared cached/deduped fetch — see lib/github.ts.
-      const entries = await Promise.all(
-        (Object.entries(PROJECT_REPOSITORIES) as [ProjectId, string][]).map(async ([id, repository]) => {
-          const result = await fetchRepo(repository, controller.signal);
-          return [id, result?.stargazers_count ?? null] as const;
-        }),
-      );
-
-      const availableCounts = Object.fromEntries(
-        entries.filter((entry): entry is readonly [ProjectId, number] => entry[1] !== null),
-      );
-      setCounts((current) => ({ ...current, ...availableCounts }));
+    const apply = (id: ProjectId, stars: unknown, commits: unknown) => {
+      setMetrics((current) => ({
+        ...current,
+        [id]: {
+          stars: typeof stars === 'number' ? stars : current[id].stars,
+          commits: typeof commits === 'number' ? commits : current[id].commits,
+        },
+      }));
     };
 
-    void loadCounts();
-    return () => controller.abort();
-  }, []);
-
-  return counts;
-};
-
-const useCommitCounts = () => {
-  const [counts, setCounts] = useState<Partial<Record<ProjectId, number>>>(() =>
-    Object.fromEntries(
-      (Object.keys(PROJECT_REPOSITORIES) as ProjectId[]).map((id) => [
-        id,
-        CACHED_PROJECT_METRICS[id].commits,
-      ]),
-    ),
-  );
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    const loadCounts = async () => {
-      // Uses the search API helper which carries a longer TTL (30 min) to
-      // stay under GitHub's tighter 10 req/min unauthenticated search limit.
-      const entries = await Promise.all(
-        (Object.entries(PROJECT_REPOSITORIES) as [ProjectId, string][]).map(async ([id, repository]) => {
-          const result = await fetchCommitCount(repository, 'junshanxu', controller.signal);
-          return [id, result?.total_count ?? null] as const;
-        }),
-      );
-
-      const availableCounts = Object.fromEntries(
-        entries.filter((entry): entry is readonly [ProjectId, number] => entry[1] !== null),
-      );
-      setCounts((current) => ({ ...current, ...availableCounts }));
+    const loadDirect = async (id: ProjectId, repository: string) => {
+      const [repo, commitResult] = await Promise.all([
+        fetchRepo(repository, controller.signal),
+        fetchCommitCount(repository, 'junshanxu', controller.signal),
+      ]);
+      if (controller.signal.aborted) return;
+      apply(id, repo?.stargazers_count, commitResult?.total_count);
     };
 
-    void loadCounts();
-    return () => controller.abort();
+    const load = async () => {
+      if (document.visibilityState === 'hidden') return;
+      const ids = Object.keys(PROJECT_REPOSITORIES) as ProjectId[];
+      try {
+        const response = await fetch('/api/github/metrics', {
+          signal: controller.signal,
+          cache: 'no-store',
+        });
+        if (response.ok) {
+          const data = await response.json();
+          if (typeof data?.stars === 'number' || typeof data?.commits === 'number') {
+            for (const id of ids) apply(id, data.stars, data.commits);
+            return;
+          }
+        }
+      } catch (error) {
+        if (controller.signal.aborted || (error instanceof DOMException && error.name === 'AbortError')) return;
+      }
+      await Promise.all(ids.map((id) => loadDirect(id, PROJECT_REPOSITORIES[id])));
+    };
+
+    void load();
+    timer = window.setInterval(() => void load(), METRICS_REFRESH_MS);
+    document.addEventListener('visibilitychange', load);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', load);
+    };
   }, []);
 
-  return counts;
+  return metrics;
 };
 
 const PROJECTS: Project[] = [
@@ -211,8 +204,7 @@ const RepositoryCommits = ({ projectId, count, zh }: { projectId: ProjectId; cou
 
 export default function OpenSourceProjects() {
   const zh = useResumeLanguage() !== 'en';
-  const repositoryStarCounts = useRepositoryStarCounts();
-  const commitCounts = useCommitCounts();
+  const repositoryMetrics = useRepositoryMetrics();
 
   return (
       <div className="academic-project-list mb-4 grid gap-4">
@@ -254,12 +246,12 @@ export default function OpenSourceProjects() {
                 <div className="flex max-w-full flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
                   <RepositoryStars
                     projectId={project.id}
-                    count={repositoryStarCounts[project.id]}
+                    count={repositoryMetrics[project.id].stars}
                     zh={zh}
                   />
                   <RepositoryCommits
                     projectId={project.id}
-                    count={commitCounts[project.id]}
+                    count={repositoryMetrics[project.id].commits}
                     zh={zh}
                   />
                   {project.downloadHref && (

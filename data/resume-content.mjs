@@ -15,8 +15,8 @@ export const education = {
     schoolEn: 'Hangzhou Dianzi University',
     periodZh: '2026.09—至今',
     periodEn: 'Sep 2026–Present',
-    detailsZh: '硕士 · 卓越工程师学院',
-    detailsEn: "Master's · School of Excellence Engineers",
+    detailsZh: '硕士 · 卓越工程师学院 · 外国语学院',
+    detailsEn: "Master's · School of Excellence Engineers · School of Foreign Languages",
     coursesZh: '人工智能与模式识别、人工智能工程实训（大模型）、优化理论',
     coursesEn: 'Artificial Intelligence and Pattern Recognition, AI Engineering Practicum (Large Models), and Optimization Theory',
   },
@@ -70,26 +70,6 @@ export const projects = {
     pointsEn: [
       'Turned the time-consuming safety-education workflow into a runnable script; it resumes unfinished content, skips completed work, and shows the certificate after the link is pasted.',
       'Packaged one-step local setup for Windows, macOS, and Linux; the web UI shows progress, errors, and results so users can start from a link without understanding the script internals.',
-    ],
-  },
-  sparse: {
-    titleZh: 'Sparse',
-    titleEn: 'Sparse',
-    href: 'https://github.com/junshanxu/couple-space-miniprogram',
-    tech: 'WeChat Mini Program · Tencent CloudBase · FFN/MoE-inspired routing',
-    summaryZh: '',
-    summaryEn: '',
-    pointsZh: [
-      '**情侣共享空间：**围绕两人日常互动提供虚拟请求、私密留言、共同清单、每周回顾、纪念日与倒计时、宠物互动，以及自选地点天气等功能。',
-      '**配对与隐私：**使用 30 分钟有效的六位邀请码建立配对；空间数据由 CloudBase 云函数基于微信 `OPENID` 再验证双方身份，不提供陌生人搜索或普通客户端直读。',
-      '**共享状态：**共同资料、纪念日等设置携带 `spaceVersion` 版本号，降低双方同时编辑时的覆盖风险；互动与清单按情侣空间归属组织。',
-      '**实现方式：**原生微信小程序通过 `wx.cloud.callFunction` 直连 CloudBase 文档数据库与 `couple` 云函数，不依赖自建 HTTP 服务。',
-    ],
-    pointsEn: [
-      '**Couple shared space:** A Mini Program for two people’s everyday interactions: virtual requests, private messages, shared lists, weekly recaps, anniversaries and countdowns, pet interactions, and weather for selected places.',
-      '**Pairing & privacy:** A six-digit invite code, valid for 30 minutes, establishes a pair; CloudBase functions revalidate both members with WeChat `OPENID`, without stranger search or ordinary client-side direct reads.',
-      '**Shared state:** Shared profiles and anniversaries carry a `spaceVersion` to reduce overwrite risk during concurrent editing; interactions and lists are organized by couple space.',
-      '**Implementation:** A native WeChat Mini Program calls the CloudBase document database and the `couple` cloud function through `wx.cloud.callFunction`, without a self-hosted HTTP service.',
     ],
   },
 };

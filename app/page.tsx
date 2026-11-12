@@ -11,7 +11,6 @@ import OpenSourceProjects from './OpenSourceProjects';
 import RepositoryActivity from './RepositoryActivity';
 import ScrollProgress from './ScrollProgress';
 import WeChatContact from './WeChatContact';
-import { fetchRepo } from '@/lib/github';
 import { useResumeLanguage } from './language';
 import { PERSON_SCHEMA, SITE_LAST_UPDATED } from './site';
 import VisitorBadge from './VisitorBadge';
@@ -63,25 +62,6 @@ const INLINE_TECH: Record<string, TechItem> = {
 };
 
 const HDU_REPOSITORY = 'junshanxu/HDU-xiaoyuananquantong';
-const HDU_CACHED_STAR_COUNT = 32;
-
-const useGitHubStarCount = (repository: string) => {
-  const [starCount, setStarCount] = useState<number | null>(HDU_CACHED_STAR_COUNT);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    fetchRepo(repository, controller.signal).then((data) => {
-      if (data?.stargazers_count) {
-        setStarCount(data.stargazers_count);
-      }
-    });
-
-    return () => controller.abort();
-  }, [repository]);
-
-  return starCount;
-};
 
 const TECH_GROUPS: TechGroup[] = [
   {
@@ -157,12 +137,6 @@ const KaggleIcon = ({ className = 'w-4 h-4' }: IconProps) => (
   </svg>
 );
 
-const StarIcon = ({ className = 'h-3.5 w-3.5' }: IconProps) => (
-  <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
-    <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.194a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.77-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.528-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.097-.45a.75.75 0 0 1-.564-.41L8 2.694Z" />
-  </svg>
-);
-
 const ProjectIcon = ({ className = 'h-4 w-4' }: IconProps) => (
   <svg className={`${className} flex-shrink-0 text-gray-500`} fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
     <path
@@ -235,10 +209,52 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
   </section>
 );
 
+const NewsSection = ({ zh }: { zh: boolean }) => {
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    const openIfRequested = () => {
+      if (window.location.hash === '#news') setExpanded(true);
+    };
+    const openFromLink = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('a[href="#news"]')) setExpanded(true);
+    };
+    openIfRequested();
+    window.addEventListener('hashchange', openIfRequested);
+    document.addEventListener('click', openFromLink);
+    return () => {
+      window.removeEventListener('hashchange', openIfRequested);
+      document.removeEventListener('click', openFromLink);
+    };
+  }, []);
+
+  return (
+    <section id="news" className={`academic-section${expanded ? '' : ' is-collapsed'}`}>
+      <h2 className="academic-section-title">
+        <button
+          type="button"
+          className="academic-section-toggle"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((current) => !current)}
+        >
+          <span>{zh ? '近期动态' : 'News'}</span>
+          <span aria-hidden="true">{expanded ? '⌃' : '⌄'}</span>
+        </button>
+      </h2>
+      {expanded ? (
+        <ul className="academic-news-list">
+          {news.map((item) => <li key={`${item.date}-${item.en}`}><time>{item.date}</time><span>{zh ? item.zh : item.en}</span></li>)}
+        </ul>
+      ) : null}
+    </section>
+  );
+};
+
 export default function Resume() {
   const language = useResumeLanguage();
   const zh = language === 'zh';
-  const hduStarCount = useGitHubStarCount(HDU_REPOSITORY);
   const [footerExpanded, setFooterExpanded] = useState(false);
 
   return (
@@ -365,12 +381,7 @@ export default function Resume() {
           <main className="academic-content">
             <EducationSection zh={zh} />
 
-            <section id="news" className="academic-section">
-              <h2 className="academic-section-title">{zh ? '近期动态' : 'News'}</h2>
-              <ul className="academic-news-list">
-                {news.map((item) => <li key={`${item.date}-${item.en}`}><time>{item.date}</time><span>{zh ? item.zh : item.en}</span></li>)}
-              </ul>
-            </section>
+            <NewsSection zh={zh} />
 
             <section id="projects" className="academic-section academic-projects">
               <h2 className="academic-section-title">{zh ? '项目与开源' : 'Selected Projects'}</h2>
@@ -393,16 +404,6 @@ export default function Resume() {
                       <GithubIcon className="h-3.5 w-3.5" />
                       <span className="hidden sm:inline">{zh ? '查看源码' : 'View source'}</span>
                     </a>
-                    <a
-                      href={`https://github.com/${HDU_REPOSITORY}/stargazers`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full bg-[#fff8c5] px-2 py-1 text-xs font-medium text-[#9a6700] ring-1 ring-[#d4a72c]/20 transition-colors hover:bg-[#fdf1a9] dark:bg-[#4d3b00]/50 dark:text-[#eac54f] dark:ring-[#eac54f]/20 dark:hover:bg-[#5f4a00]/60"
-                      aria-label={zh ? `网页答题自动化脚本 ${hduStarCount ?? '—'} 个 Star` : `Browser answer automation script has ${hduStarCount ?? '—'} GitHub stars`}
-                    >
-                      <StarIcon />
-                      <span>{hduStarCount === null ? '—' : `${hduStarCount.toLocaleString(zh ? 'zh-CN' : 'en-US')} Star`}</span>
-                    </a>
                     <GitHubCloneCount repository={HDU_REPOSITORY} zh={zh} />
                     <RepositoryActivity repository={HDU_REPOSITORY} zh={zh} />
                   </div>
@@ -413,45 +414,6 @@ export default function Resume() {
                 </p>
                 <ul className="ml-5 list-disc list-outside space-y-2 text-sm text-gray-700 dark:text-gray-300">
                   {(zh ? projects.hdu.pointsZh : projects.hdu.pointsEn).map((point) => <li key={point}><ResumeText text={point} /></li>)}
-                </ul>
-              </div>
-
-              <div id="project-sparse" className="academic-feature-project group mb-4 rounded-lg border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5">
-                <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <h3 className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-500 dark:text-slate-100">
-                    <ProjectIcon />
-                    <span>{zh ? projects.sparse.titleZh : projects.sparse.titleEn}</span>
-                  </h3>
-                  <div className="flex max-w-full flex-wrap items-center gap-2">
-                    <a
-                      href="https://github.com/junshanxu/couple-space-miniprogram"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-200 hover:text-blue-500 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-blue-400"
-                      aria-label={zh ? '在 GitHub 查看 Sparse' : 'View Sparse on GitHub'}
-                    >
-                      <GithubIcon className="h-3.5 w-3.5" />
-                      <span>{zh ? '查看源码' : 'View source'}</span>
-                    </a>
-                    <Image
-                      src="/sparse-qr.jpg"
-                      alt={zh ? 'Sparse 微信小程序二维码' : 'Sparse WeChat mini-program QR code'}
-                      width={72}
-                      height={72}
-                      className="h-14 w-14 rounded-full border border-slate-200 bg-white p-1 dark:border-slate-600"
-                    />
-                    <RepositoryActivity repository="junshanxu/couple-space-miniprogram" zh={zh} />
-                  </div>
-                </div>
-                <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-blue-500">
-                  <span className="h-2 w-2 rounded-full bg-blue-500" />
-                  <InlineTech tech="WeChat" label={zh ? '微信小程序' : 'WeChat Mini Program'} />
-                  <span aria-hidden="true">+</span>
-                  <InlineTech tech="CloudBase" label={zh ? '腾讯云 CloudBase' : 'Tencent CloudBase'} />
-                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{zh ? '· 灵感源自 FFN/MoE' : '· FFN/MoE-inspired'}</span>
-                </p>
-                <ul className="ml-5 list-disc list-outside space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                  {(zh ? projects.sparse.pointsZh : projects.sparse.pointsEn).map((point) => <li key={point}><ResumeText text={point} /></li>)}
                 </ul>
               </div>
 

@@ -15,7 +15,7 @@ test('Chinese education search returns current program wording', () => {
   for (const query of ['杭州电子科技大学', '杭电', '卓越工程师学院', '硕士']) {
     const result = searchResume(query, 'zh')[0];
     assert.equal(result?.id, 'edu-hdu', query);
-    assert.match(result.content, /硕士 · 卓越工程师学院/);
+    assert.match(result.content, /硕士 · 卓越工程师学院 · 外国语学院/);
     assert.doesNotMatch(result.content, /AI星火班/);
     assert.doesNotMatch(JSON.stringify(result), /拟入学|预计/);
   }
@@ -49,16 +49,12 @@ test('master coursework and precise undergraduate dates stay synchronized with s
 test('current projects and their contributions are searchable in both languages', () => {
   for (const lang of ['en', 'zh']) {
     assert.equal(searchResume('Cindy', lang)[0]?.id, 'proj-cindy');
-    assert.equal(searchResume('Sparse', lang)[0]?.id, 'proj-sparse');
-    assert.equal(searchResume('spaceVersion', lang)[0]?.id, 'proj-sparse');
+    assert.equal(searchResume('Sparse', lang).length, 0);
   }
   assert.equal(searchResume('安全答题助手', 'zh')[0]?.id, 'proj-hdu');
   assert.match(searchResume('Cindy', 'zh')[0].content, /25\+ merged PR/);
   assert.ok(searchResume('Cindy', 'zh')[0].content.includes(projects.cindy.pointsZh.at(-1)));
-  const sparse = searchResume('情侣共享空间', 'zh')[0];
-  assert.equal(sparse?.id, 'proj-sparse');
-  assert.match(sparse.content, /30 分钟有效的六位邀请码/);
-  assert.doesNotMatch(sparse.content, /67 项业务操作|14 个集合/);
+  assert.equal(searchResume('情侣共享空间', 'zh').length, 0);
 });
 
 test('empty, unrelated, and retired-only terms do not return arbitrary old claims', () => {
