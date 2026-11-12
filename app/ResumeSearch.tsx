@@ -298,7 +298,7 @@ export default function ResumeSearch() {
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" strokeLinecap="round" />
             </svg>
-            <div className="relative flex-1">
+            <div className="relative min-w-0 flex-1">
               <input
                 ref={inputRef}
                 type="search"
@@ -312,20 +312,20 @@ export default function ResumeSearch() {
                 placeholder=""
                 aria-label={t.ariaLabel}
                 lang={contentLanguage === 'zh' ? 'zh-CN' : 'en'}
-                className="w-full bg-transparent py-2 pr-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none"
+                className="w-full bg-transparent py-2 pr-2 text-base text-slate-800 focus:outline-none sm:text-sm dark:text-slate-100"
                 spellCheck={false}
                 autoComplete="off"
               />
               {query.length === 0 && (
                 <span
-                  className="pointer-events-none absolute inset-0 flex items-center py-2 pr-2 text-sm text-slate-400 dark:text-slate-500"
+                  className="pointer-events-none absolute inset-0 flex items-center overflow-hidden py-2 pr-2 text-base text-slate-400 sm:text-sm dark:text-slate-500"
                   aria-hidden="true"
                 >
-                  {focused ? t.placeholder : (
+                  {focused ? <span className="truncate">{t.placeholder}</span> : (
                     <>
-                      <span>{contentLanguage === 'zh' ? '试试搜' : 'Try'}</span>
-                      <span className="ml-1 text-slate-500 dark:text-slate-400 font-medium">{typewriterText}</span>
-                      <span className="ml-px inline-block w-px h-3.5 bg-slate-400 dark:bg-slate-500 animate-[cursorBlink_1s_step-end_infinite]" />
+                      <span className="shrink-0">{contentLanguage === 'zh' ? '试试搜' : 'Try'}</span>
+                      <span className="ml-1 min-w-0 truncate font-medium text-slate-500 dark:text-slate-400">{typewriterText}</span>
+                      <span className="ml-px inline-block h-3.5 w-px shrink-0 bg-slate-400 animate-[cursorBlink_1s_step-end_infinite] dark:bg-slate-500" />
                     </>
                   )}
                 </span>

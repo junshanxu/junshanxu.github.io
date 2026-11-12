@@ -131,10 +131,9 @@ const GithubIcon = () => (
   </svg>
 );
 
-const TapTapLogo = () => (
-  // The official site favicon keeps the affiliation visual without adding promotional copy.
+const CindyLogo = () => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img src="https://www.taptap.cn/favicon.ico" alt="" className="h-4 w-4" />
+  <img src="/cindy-logo.png" alt="" className="h-7 w-7 rounded-md object-cover" />
 );
 
 
@@ -222,7 +221,7 @@ export default function OpenSourceProjects() {
                       <RepoIcon />
                       {project.showTapTapBrand ? (
                         <span className="flex items-center gap-1.5 truncate">
-                          <TapTapLogo />
+                          <CindyLogo />
                           <span className="truncate">TapTap / Cindy</span>
                         </span>
                       ) : (
