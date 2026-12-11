@@ -12,17 +12,18 @@ test('metadata uses the concise site title while preserving the current identity
 });
 
 test('Chinese education search returns current program wording', () => {
-  for (const query of ['杭州电子科技大学', '杭电', '卓越工程师学院', '硕士']) {
+  for (const query of ['杭州电子科技大学', '杭电', '硕士']) {
     const result = searchResume(query, 'zh')[0];
     assert.equal(result?.id, 'edu-hdu', query);
-    assert.match(result.content, /硕士 · 卓越工程师学院 · 外国语学院/);
+    assert.match(result.content, /硕士/);
+    assert.doesNotMatch(result.content, /学院/);
     assert.doesNotMatch(result.content, /AI星火班/);
     assert.doesNotMatch(JSON.stringify(result), /拟入学|预计/);
   }
 });
 
 test('English education search uses the same current program', () => {
-  for (const query of ['Hangzhou Dianzi', 'School of Excellence Engineers']) {
+  for (const query of ['Hangzhou Dianzi', "Master's"]) {
     assert.equal(searchResume(query, 'en')[0]?.id, 'edu-hdu');
   }
   assert.equal(searchResume('AI Spark Class', 'en').length, 0);
@@ -51,8 +52,8 @@ test('current projects and their contributions are searchable in both languages'
     assert.equal(searchResume('Cindy', lang)[0]?.id, 'proj-cindy');
     assert.equal(searchResume('Sparse', lang).length, 0);
   }
-  assert.equal(searchResume('安全答题助手', 'zh')[0]?.id, 'proj-hdu');
-  assert.match(searchResume('Cindy', 'zh')[0].content, /25\+ merged PR/);
+  assert.equal(searchResume('安全答题助手', 'zh').length, 0);
+  assert.match(searchResume('Cindy', 'zh')[0].content, /28 个已合并 PR/);
   assert.ok(searchResume('Cindy', 'zh')[0].content.includes(projects.cindy.pointsZh.at(-1)));
   assert.equal(searchResume('情侣共享空间', 'zh').length, 0);
 });

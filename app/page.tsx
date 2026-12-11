@@ -4,18 +4,15 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import AcademicRankValue from './AcademicRankValue';
 import FeishuContact from './FeishuContact';
-import GitHubCloneCount from './GitHubCloneCount';
 import LanguageToggle from './LanguageToggle';
 import { ThemeToggle } from './ThemeToggle';
 import OpenSourceProjects from './OpenSourceProjects';
-import RepositoryActivity from './RepositoryActivity';
 import ScrollProgress from './ScrollProgress';
 import WeChatContact from './WeChatContact';
 import { useResumeLanguage } from './language';
 import { PERSON_SCHEMA, SITE_LAST_UPDATED } from './site';
 import VisitorBadge from './VisitorBadge';
-import ResumeText from './ResumeText';
-import { coreLanguages, education, news, profile, projects } from '@/data/resume-content.mjs';
+import { coreLanguages, education, news, profile } from '@/data/resume-content.mjs';
 
 type IconProps = { className?: string };
 
@@ -30,38 +27,6 @@ type TechGroup = {
   items: TechItem[];
   featured?: boolean;
 };
-
-const INLINE_TECH: Record<string, TechItem> = {
-  LangGraph: { name: 'LangGraph', icon: 'https://cdn.simpleicons.org/langchain/1C3C3C', invertDark: true },
-  Node: { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
-  PostgreSQL: { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
-  SQLite: { name: 'sqlite-vec', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg' },
-  Go: { name: 'Go', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg' },
-  Python: { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
-  RAGAS: { name: 'RAGAS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
-  React: { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
-  Vue: { name: 'Vue', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg' },
-  Express: { name: 'Express', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg', invertDark: true },
-  Render: { name: 'Render', icon: '/tech/render.svg' },
-  Supabase: { name: 'Supabase', icon: '/tech/supabase.svg' },
-  Cloudflare: { name: 'Cloudflare', icon: '/tech/cloudflare.svg' },
-  OKX: { name: 'OKX', icon: '/tech/okx.svg', invertDark: true },
-  Spring: { name: 'Spring Boot', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg' },
-  Feishu: { name: 'Feishu', icon: '/feishu-icon.png' },
-  WeChat: { name: 'WeChat Mini Program', icon: 'https://cdn.simpleicons.org/wechat/07C160' },
-  CloudBase: { name: 'Tencent CloudBase', icon: '/tech/cloudbase.svg' },
-  ByteDance: { name: 'ByteDance', icon: 'https://cdn.simpleicons.org/bytedance/3C8CFF' },
-  OceanBase: { name: 'OceanBase', icon: '/oceanbase-icon.png' },
-  MySQL: { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
-  Redis: { name: 'Redis', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg' },
-  RabbitMQ: { name: 'RabbitMQ', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rabbitmq/rabbitmq-original.svg' },
-  Vercel: { name: 'Vercel', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg', invertDark: true },
-  GitHub: { name: 'GitHub', icon: 'https://cdn.simpleicons.org/github/181717', invertDark: true },
-  Linux: { name: 'Linux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg' },
-  Nginx: { name: 'Nginx', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg' },
-};
-
-const HDU_REPOSITORY = 'junshanxu/HDU-xiaoyuananquantong';
 
 const TECH_GROUPS: TechGroup[] = [
   {
@@ -92,26 +57,6 @@ const TechBadge = ({ name, icon, invertDark }: TechItem) => (
   </li>
 );
 
-const InlineTech = ({ tech, label }: { tech: keyof typeof INLINE_TECH; label?: string }) => {
-  const item = INLINE_TECH[tech];
-  return (
-    <span className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-slate-900 dark:text-slate-200">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={item.icon}
-        alt=""
-        width={14}
-        height={14}
-        loading="lazy"
-        decoding="async"
-        className={`inline-block h-3.5 w-3.5 object-contain ${item.invertDark ? 'dark:invert' : ''}`}
-        aria-hidden="true"
-      />
-      <span>{label || item.name}</span>
-    </span>
-  );
-};
-
 const MailIcon = ({ className = 'w-4 h-4' }: IconProps) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
     <rect x="3.25" y="5.25" width="17.5" height="13.5" rx="2.5" />
@@ -134,15 +79,6 @@ const ModelScopeIcon = ({ className = 'w-4 h-4' }: IconProps) => (
 const KaggleIcon = ({ className = 'w-4 h-4' }: IconProps) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
     <path d="M7 3v18M17 8l-10 8m4-3 7 8" />
-  </svg>
-);
-
-const ProjectIcon = ({ className = 'h-4 w-4' }: IconProps) => (
-  <svg className={`${className} flex-shrink-0 text-gray-500`} fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-    <path
-      fillRule="evenodd"
-      d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"
-    />
   </svg>
 );
 
@@ -386,38 +322,6 @@ export default function Resume() {
             <section id="projects" className="academic-section academic-projects">
               <h2 className="academic-section-title">{zh ? '项目与开源' : 'Selected Projects'}</h2>
               <OpenSourceProjects />
-              <div className="flex flex-col">
-              <div id="project-hdu" className="academic-feature-project group mb-4 rounded-lg border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-neutral-700 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141413] dark:hover:border-neutral-700 sm:p-5">
-                <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <h3 className="flex min-w-0 flex-1 items-center gap-2 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-500 dark:text-slate-100">
-                    <ProjectIcon />
-                    <span className="min-w-0 break-words">{zh ? projects.hdu.titleZh : projects.hdu.titleEn}</span>
-                  </h3>
-                  <div className="flex max-w-full flex-wrap items-center gap-2">
-                    <a
-                      href={`https://github.com/${HDU_REPOSITORY}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-200 hover:text-blue-500 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-blue-400"
-                      aria-label={zh ? '在 GitHub 查看网页答题自动化脚本源码' : 'View the browser answer automation source on GitHub'}
-                    >
-                      <GithubIcon className="h-3.5 w-3.5" />
-                      <span className="hidden sm:inline">{zh ? '查看源码' : 'View source'}</span>
-                    </a>
-                    <GitHubCloneCount repository={HDU_REPOSITORY} zh={zh} />
-                    <RepositoryActivity repository={HDU_REPOSITORY} zh={zh} />
-                  </div>
-                </div>
-                <p className="mb-3 flex flex-wrap items-center gap-2 text-sm font-medium text-blue-500">
-                  <span className="h-2 w-2 rounded-full bg-blue-500" />
-                  {zh ? '辅助工具' : 'Supporting Tool'} | <InlineTech tech="Python" />
-                </p>
-                <ul className="ml-5 list-disc list-outside space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                  {(zh ? projects.hdu.pointsZh : projects.hdu.pointsEn).map((point) => <li key={point}><ResumeText text={point} /></li>)}
-                </ul>
-              </div>
-
-              </div>
             </section>
             <section id="skills" className="academic-section animate-fade-in-up delay-300">
               <h2 className="academic-section-title">{zh ? '技能' : 'Skills'}</h2>
