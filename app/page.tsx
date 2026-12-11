@@ -102,19 +102,17 @@ const EducationSection = ({ zh }: { zh: boolean }) => (
         <p className="academic-education-date">
           {zh ? education.hdu.periodZh : education.hdu.periodEn}
         </p>
-        <p className="academic-education-details">
-          {zh ? education.hdu.detailsZh : education.hdu.detailsEn}
-        </p>
         <p className="academic-education-coursework">
           <span className="font-medium">{zh ? '核心课程：' : 'Core coursework:'}</span>{' '}
           <a href="https://faculty.hdu.edu.cn/jsjxy/zwh/main.htm" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline decoration-blue-400/50 underline-offset-2 hover:decoration-blue-600 dark:text-blue-300">
             {zh ? '人工智能与模式识别' : 'Artificial Intelligence and Pattern Recognition'}
           </a>
           {zh ? '、' : ', '}
+          {zh ? '人工智能工程实训（' : 'AI Engineering Practicum ('}
           <a href="https://mil.hdu.edu.cn/index.html" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline decoration-blue-400/50 underline-offset-2 hover:decoration-blue-600 dark:text-blue-300" title={zh ? '杭州电子科技大学媒体智能实验室（MIL Lab）' : 'HDU Media Intelligence Laboratory (MIL Lab)'}>
-            {zh ? '人工智能工程实训（MIL Lab）' : 'AI Engineering Practicum (MIL Lab)'}
+            MIL Lab
           </a>
-          {zh ? '、优化理论' : ', and Optimization Theory'}
+          {zh ? '）' : ')'}
         </p>
         <p className="academic-education-coursework mt-2">{zh ? education.hdu.practicumZh : education.hdu.practicumEn}</p>
       </div>

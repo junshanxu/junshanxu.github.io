@@ -12,10 +12,9 @@ test('metadata uses the concise site title while preserving the current identity
 });
 
 test('Chinese education search returns current program wording', () => {
-  for (const query of ['杭州电子科技大学', '杭电', '硕士']) {
+  for (const query of ['杭州电子科技大学', '杭电']) {
     const result = searchResume(query, 'zh')[0];
     assert.equal(result?.id, 'edu-hdu', query);
-    assert.match(result.content, /硕士/);
     assert.doesNotMatch(result.content, /学院/);
     assert.doesNotMatch(result.content, /AI星火班/);
     assert.doesNotMatch(JSON.stringify(result), /拟入学|预计/);
@@ -23,23 +22,24 @@ test('Chinese education search returns current program wording', () => {
 });
 
 test('English education search uses the same current program', () => {
-  for (const query of ['Hangzhou Dianzi', "Master's"]) {
+  for (const query of ['Hangzhou Dianzi']) {
     assert.equal(searchResume(query, 'en')[0]?.id, 'edu-hdu');
   }
   assert.equal(searchResume('AI Spark Class', 'en').length, 0);
 });
 
 test('master coursework and precise undergraduate dates stay synchronized with search', () => {
-  assert.equal(education.hdu.coursesZh, '人工智能与模式识别、人工智能工程实训（MIL Lab）、优化理论');
+  assert.equal(education.hdu.coursesZh, '人工智能与模式识别、人工智能工程实训（MIL Lab）');
   assert.equal(education.ncwu.period, '2022.9—2026.6');
   assert.equal(education.ncwu.coursesZh, '深度学习、机器学习、线性代数、自然语言处理');
   assert.equal(education.ncwu.rankValue, 30);
-  for (const query of ['人工智能与模式识别', '人工智能工程实训', '优化理论']) {
+  for (const query of ['人工智能与模式识别', '人工智能工程实训']) {
     const result = searchResume(query, 'zh')[0];
     assert.equal(result?.id, 'edu-hdu', query);
     assert.ok(result.content.includes(education.hdu.coursesZh));
   }
-  assert.equal(searchResume('Optimization Theory', 'en')[0]?.id, 'edu-hdu');
+  assert.equal(searchResume('Optimization Theory', 'en').length, 0);
+  assert.equal(searchResume('优化理论', 'zh').length, 0);
   assert.equal(searchResume('线性代数', 'zh')[0]?.id, 'edu-ncwu');
   assert.equal(searchResume('Linear Algebra', 'en')[0]?.id, 'edu-ncwu');
   for (const language of ['zh', 'en']) {
