@@ -17,8 +17,10 @@ export const education = {
     periodEn: 'Sep 2026–Present',
     detailsZh: '硕士',
     detailsEn: "Master's",
-    coursesZh: '人工智能与模式识别、人工智能工程实训（大模型）、优化理论',
-    coursesEn: 'Artificial Intelligence and Pattern Recognition, AI Engineering Practicum (Large Models), and Optimization Theory',
+    coursesZh: '人工智能与模式识别、人工智能工程实训（MIL Lab）、优化理论',
+    coursesEn: 'Artificial Intelligence and Pattern Recognition, AI Engineering Practicum (MIL Lab), and Optimization Theory',
+    practicumZh: '课程安排涵盖大模型与多模态架构、预训练数据与软件生态、预训练、监督微调与偏好对齐、推理与检索增强生成、智能体，以及模型机理与安全。',
+    practicumEn: 'The syllabus covers large and multimodal model architectures, pretraining data and software ecosystems, pretraining, supervised fine-tuning and preference alignment, reasoning and retrieval-augmented generation, agents, and model mechanisms and safety.',
   },
   ncwu: {
     schoolZh: '华北水利水电大学',

@@ -30,7 +30,7 @@ test('English education search uses the same current program', () => {
 });
 
 test('master coursework and precise undergraduate dates stay synchronized with search', () => {
-  assert.equal(education.hdu.coursesZh, '人工智能与模式识别、人工智能工程实训（大模型）、优化理论');
+  assert.equal(education.hdu.coursesZh, '人工智能与模式识别、人工智能工程实训（MIL Lab）、优化理论');
   assert.equal(education.ncwu.period, '2022.9—2026.6');
   assert.equal(education.ncwu.coursesZh, '深度学习、机器学习、线性代数、自然语言处理');
   assert.equal(education.ncwu.rankValue, 30);
