@@ -12,7 +12,7 @@ import WeChatContact from './WeChatContact';
 import { useResumeLanguage } from './language';
 import { PERSON_SCHEMA, SITE_LAST_UPDATED } from './site';
 import VisitorBadge from './VisitorBadge';
-import { coreLanguages, education, news, profile } from '@/data/resume-content.mjs';
+import { coreLanguages, education, news } from '@/data/resume-content.mjs';
 
 type IconProps = { className?: string };
 
@@ -87,15 +87,6 @@ const XIcon = ({ className = 'w-4 h-4' }: IconProps) => (
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231L18.244 2.25Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z" />
   </svg>
 );
-
-const LanguageSummary = ({ language }: { language: 'en' | 'zh' }) => {
-  const zh = language === 'zh';
-  return (
-  <div className="academic-language-summary">
-    <span>{zh ? profile.languagesZh : profile.languagesEn}</span>
-  </div>
-  );
-};
 
 const EducationSection = ({ zh }: { zh: boolean }) => (
   <section id="education" className="academic-section animate-fade-in-up delay-400">
@@ -190,7 +181,7 @@ const NewsSection = ({ zh }: { zh: boolean }) => {
       </h2>
       {expanded ? (
         <ul className="academic-news-list">
-          {news.map((item) => <li key={`${item.date}-${item.en}`}><time>{item.date}</time><span>{zh ? item.zh : item.en}</span></li>)}
+          {news.map((item) => <li key={`${item.date}-${item.en}`}><time>{item.date}</time><span>{'href' in item && item.href ? <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline decoration-blue-400/50 underline-offset-2 hover:decoration-blue-600 dark:text-blue-300">{zh ? item.zh : item.en}</a> : (zh ? item.zh : item.en)}</span></li>)}
         </ul>
       ) : null}
     </section>
@@ -241,7 +232,6 @@ export default function Resume() {
                   <p className="academic-profile-name">{zh ? 'Xu Junshan' : '许君山'}</p>
                 </div>
             </div>
-            <LanguageSummary language={language} />
             <div className="academic-profile-controls">
               <LanguageToggle />
               <ThemeToggle />

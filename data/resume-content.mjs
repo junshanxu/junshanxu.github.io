@@ -63,6 +63,12 @@ export const projects = {
 
 export const news = [
   {
+    date: '2026.12',
+    zh: '杭州 · 计划参加 2026 云谷·AI源点嘉年华。',
+    en: 'Hangzhou · Plans to attend the 2026 Yungu AI Origin Carnival.',
+    href: 'https://www.modelscope.cn/events/456/summary',
+  },
+  {
     date: '2026.11',
     zh: '嘉兴 · 参加世界互联网大会乌镇峰会·人工智能@未来咖荟。',
     en: 'Jiaxing · Attended the World Internet Conference Wuzhen Summit · AI@Future Café.',

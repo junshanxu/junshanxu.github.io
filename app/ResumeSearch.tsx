@@ -25,8 +25,8 @@ const CONTENT_TRUNCATE: Record<'en' | 'zh', number> = { en: 180, zh: 90 };
 
 // ---- Typewriter placeholder ----
 const TYPEWRITER_EXAMPLES: Record<SearchLanguage, string[]> = {
-  en: ['Cindy', 'Agent Harness', 'CloudBase', 'Python', 'systemd', 'protocol compatibility'],
-  zh: ['Cindy', 'AI星火班', 'CloudBase', 'Python', '插件用量', '协议兼容'],
+  en: ['Cindy', 'MIL Lab', 'Pattern Recognition', 'Python', 'Yungu', 'pretraining'],
+  zh: ['Cindy', 'MIL Lab', '模式识别', 'Python', '云谷', '预训练'],
 };
 
 function useTypewriter(lang: SearchLanguage, active: boolean): string {
