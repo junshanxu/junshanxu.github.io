@@ -342,7 +342,7 @@ export default function Resume() {
             </section>
 
             <footer className="mt-8 border-t border-gray-200 pt-4 pb-2 text-sm text-gray-400 dark:border-neutral-800">
-              <details className="text-center text-xs text-slate-500 dark:text-slate-400">
+              <details hidden={!footerExpanded} className="text-center text-xs text-slate-500 dark:text-slate-400">
                 <summary className="mx-auto w-fit cursor-pointer rounded-md px-3 py-2 hover:bg-slate-100 dark:hover:bg-neutral-900">
                   {zh ? '个人作品' : 'Personal projects'}
                 </summary>
