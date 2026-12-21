@@ -36,16 +36,6 @@ export const education = {
   },
 };
 
-export const research = [
-  {
-    id: 'streaming-video',
-    titleZh: '流式视频理解与评测',
-    titleEn: 'Streaming Video Understanding and Evaluation',
-    summaryZh: '多模态大模型 · 评测偏差 · 实验设计',
-    summaryEn: 'Multimodal LLMs · Evaluation bias · Experimental design',
-  },
-];
-
 export const projects = {
   cindy: {
     titleZh: 'TapTap / Cindy',

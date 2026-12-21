@@ -12,7 +12,7 @@ import WeChatContact from './WeChatContact';
 import { useResumeLanguage } from './language';
 import { BILIBILI_URL, PERSON_SCHEMA, SITE_LAST_UPDATED } from './site';
 import VisitorBadge from './VisitorBadge';
-import { education, news, research } from '@/data/resume-content.mjs';
+import { education, news } from '@/data/resume-content.mjs';
 
 type IconProps = { className?: string };
 
@@ -139,15 +139,6 @@ const NewsSection = ({ zh }: { zh: boolean }) => {
   );
 };
 
-function WorkSummary({ item, zh }: { item: typeof research[number]; zh: boolean }) {
-  return (
-    <article id={item.id} className="academic-project-item">
-      <h3 className="mb-2 font-bold">{zh ? item.titleZh : item.titleEn}</h3>
-      <p>{zh ? item.summaryZh : item.summaryEn}</p>
-    </article>
-  );
-}
-
 export default function Resume() {
   const language = useResumeLanguage();
   const zh = language === 'zh';
@@ -258,7 +249,6 @@ export default function Resume() {
               {[
                 ['education', zh ? '教育' : 'Education'],
                 ['news', zh ? '动态' : 'News'],
-                ['research', zh ? '研究' : 'Research'],
                 ['projects', zh ? '项目' : 'Projects'],
               ].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
             </nav>
@@ -268,11 +258,6 @@ export default function Resume() {
             <EducationSection zh={zh} />
 
             <NewsSection zh={zh} />
-
-            <section id="research" className="academic-section">
-              <h2 className="academic-section-title">{zh ? '研究' : 'Research'}</h2>
-              {research.map(item => <WorkSummary key={item.id} item={item} zh={zh} />)}
-            </section>
 
             <section id="projects" className="academic-section academic-projects">
               <h2 className="academic-section-title">{zh ? '项目与开源' : 'Selected Projects'}</h2>
