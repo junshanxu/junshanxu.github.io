@@ -12,7 +12,7 @@ import WeChatContact from './WeChatContact';
 import { useResumeLanguage } from './language';
 import { BILIBILI_URL, PERSON_SCHEMA, SITE_LAST_UPDATED } from './site';
 import VisitorBadge from './VisitorBadge';
-import { education, news, projects, research } from '@/data/resume-content.mjs';
+import { education, news, research } from '@/data/resume-content.mjs';
 
 type IconProps = { className?: string };
 
@@ -277,7 +277,6 @@ export default function Resume() {
             <section id="projects" className="academic-section academic-projects">
               <h2 className="academic-section-title">{zh ? '项目与开源' : 'Selected Projects'}</h2>
               <OpenSourceProjects />
-              <WorkSummary item={{ id: 'project-gpu', ...projects.gpu }} zh={zh} />
             </section>
             <footer className="mt-8 border-t border-gray-200 pt-4 pb-2 text-sm text-gray-400 dark:border-neutral-800">
               <details hidden={!footerExpanded} className="text-center text-xs text-slate-500 dark:text-slate-400">
