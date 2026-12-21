@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 import "./globals.css";
-import SiteSearch from "./SiteSearch";
 import { PROFILE_PAGE_SCHEMA, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
 import { themeInitScript } from "./theme";
 import SystemThemeSync from "./ThemeToggle";
@@ -126,7 +125,6 @@ export default function RootLayout({
         <Script id="profile-page-schema" type="application/ld+json">
           {JSON.stringify(PROFILE_PAGE_SCHEMA)}
         </Script>
-        <SiteSearch />
         {children}
         <Analytics />
       </body>
