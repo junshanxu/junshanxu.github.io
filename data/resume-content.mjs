@@ -1,7 +1,7 @@
 // Shared by the visible resume, metadata, and both search paths.
 // Keep factual content here so a page edit cannot leave an older search copy.
 export const profile = {
-  updatedAt: '2026-10-27',
+  updatedAt: '2026-12-21',
   siteTitle: 'Xu Junshan',
   descriptionZh: '许君山 (Xu Junshan)，杭州电子科技大学硕士研究生，华北水利水电大学人工智能工学学士。参与 Cindy 开源贡献，关注 AI Agent、模型与工具调用、协议兼容和后端工程。个人主页展示项目、开源贡献、教育经历与联系方式。',
   descriptionEn: "Master's student at Hangzhou Dianzi University, with a B.Eng. in Artificial Intelligence from North China University of Water Resources and Electric Power. Open-source contributor to Cindy, working on AI agents, model and tool calling, protocol compatibility, and backend engineering.",

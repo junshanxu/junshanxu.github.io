@@ -42,7 +42,7 @@ const XIcon = ({ className = 'w-4 h-4' }: IconProps) => (
 );
 
 const EducationSection = ({ zh }: { zh: boolean }) => (
-  <section id="education" className="academic-section animate-fade-in-up delay-400">
+  <section id="education" className="academic-section">
     <h2 className="academic-section-title">{zh ? '教育经历' : 'Education'}</h2>
     <div className="academic-education-entry">
       <div className="academic-education-school academic-education-layout">
@@ -151,10 +151,10 @@ export default function Resume() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }}
       />
       <ScrollProgress />
-      <div className="academic-page min-h-screen bg-[#f5f6f8] px-3 py-5 font-sans text-gray-800 transition-colors duration-300 dark:bg-[#17191d] dark:text-gray-100 sm:px-6 sm:py-8 lg:px-8">
+      <div className="academic-page min-h-screen font-sans">
         <div
           lang={language === 'en' ? 'en' : 'zh-CN'}
-          className="resume-card relative mx-auto bg-white transition-colors duration-300 dark:bg-[#17191d]"
+          className="resume-card relative mx-auto"
         >
           {/* === 头部信息 === */}
           <header id="about" className="academic-profile-header text-slate-900 dark:text-white">
@@ -167,7 +167,7 @@ export default function Resume() {
                     src="/profile.jpg"
                     alt="Xu Junshan"
                     fill
-                    sizes="(min-width: 960px) 112px, 80px"
+                    sizes="(min-width: 760px) 130px, 88px"
                     className="object-cover object-top"
                     priority
                     draggable={false}
@@ -176,7 +176,6 @@ export default function Resume() {
                 <div className="academic-profile-copy">
                   <h1
                     title="许君山"
-                    className="cursor-help text-slate-950 dark:text-white"
                   >
                     {zh ? '许君山' : 'Xu Junshan'}
                   </h1>
@@ -263,7 +262,9 @@ export default function Resume() {
               <h2 className="academic-section-title">{zh ? '项目与开源' : 'Selected Projects'}</h2>
               <OpenSourceProjects />
             </section>
-            <footer className="mt-8 border-t border-gray-200 pt-4 pb-2 text-sm text-gray-400 dark:border-neutral-800">
+            <footer className="profile-footer">
+              <span>© 2026 Xu Junshan</span>
+              <span>{zh ? '最后更新 ' : 'Last updated '}<time dateTime={SITE_LAST_UPDATED}>{SITE_LAST_UPDATED}</time></span>
               <details hidden={!footerExpanded} className="text-center text-xs text-slate-500 dark:text-slate-400">
                 <summary className="mx-auto w-fit cursor-pointer rounded-md px-3 py-2 hover:bg-slate-100 dark:hover:bg-neutral-900">
                   {zh ? '个人作品' : 'Personal projects'}
@@ -279,18 +280,14 @@ export default function Resume() {
                 <button
                   type="button"
                   onClick={() => setFooterExpanded(true)}
-                  className="mt-3 flex h-7 w-full items-center justify-center gap-1 rounded-md px-2 text-xs text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-neutral-900 dark:hover:text-slate-300"
+                  className="flex items-center gap-1 py-2"
                   aria-expanded="false"
                 >
                   <span aria-hidden="true">⌄</span>
-                  <span>{zh ? '展开页脚信息' : 'Show footer details'}</span>
+                  <span>{zh ? '更多' : 'More'}</span>
                 </button>
               ) : (
               <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-                <span>© 2026 Xu Junshan (许君山)</span>
-                <span aria-hidden="true">|</span>
-                <span>{zh ? `最后更新：${SITE_LAST_UPDATED}` : `Last updated: ${SITE_LAST_UPDATED}.`}</span>
-                <span aria-hidden="true">|</span>
                 <VisitorBadge className="w-full sm:w-auto" initiallyExpanded />
                 <span aria-hidden="true">|</span>
                 <a
@@ -318,7 +315,7 @@ export default function Resume() {
                 target="_blank"
                 rel="noopener noreferrer"
                 lang="zh-CN"
-                className="mx-auto mt-2 block w-fit text-xs text-slate-500 hover:underline dark:text-slate-400"
+                className="hover:underline"
               >
                 赣ICP备2026019236号-3
               </a>

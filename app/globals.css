@@ -196,69 +196,57 @@ h1, h2 {
   }
 }
 
-/* A quiet profile rail keeps the long-form project notes easy to scan. */
 .academic-page {
-  --academic-ink: #202a36;
-  --academic-muted: #667487;
-  --academic-rule: #dce3eb;
-  --academic-link: #315f9d;
-  --academic-paper: #ffffff;
+  --academic-ink: #192422;
+  --academic-muted: #52615e;
+  --academic-rule: #d5dfdc;
+  --academic-link: #007363;
+  --rail: 198px;
+  --display: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  background: #fbfcfb;
   color: var(--academic-ink);
+  padding: 0 5%;
 }
 
-.academic-page .resume-card {
-  max-width: 1160px;
-  padding: 2rem;
-  box-shadow: 0 12px 48px rgb(34 49 68 / 4%);
+.dark .academic-page {
+  --academic-ink: #ecf2ef;
+  --academic-muted: #b2c0bb;
+  --academic-rule: #35403e;
+  --academic-link: #77dbc5;
+  background: #131817;
 }
 
+.academic-page .resume-card { max-width: 960px; }
 .academic-profile-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.15rem 1.5rem;
-  border-bottom: 1px solid var(--academic-rule);
-  padding-bottom: 1.5rem;
+  grid-template-columns: var(--rail) minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  padding: 22px 0 40px;
+  color: inherit;
 }
-
-.academic-profile-identity {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: center;
-  gap: 1.25rem;
-}
-
+.academic-profile-identity { display: contents; }
 .academic-portrait {
-  width: 80px;
+  grid-area: 2 / 1 / 4;
+  width: 130px;
+  border-radius: 6px;
+  align-self: center;
 }
-
-.academic-profile-copy {
-  min-width: 0;
-}
-
-.academic-profile-copy h1 {
-  font-family: Georgia, "Times New Roman", "Songti SC", serif;
-  font-weight: 600;
-  font-size: 2.5rem;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-}
-
-.academic-profile-name {
-  margin-top: 0.45rem;
-  color: var(--academic-muted);
-  font-size: 0.9rem;
-  letter-spacing: 0.035em;
-}
-
-.academic-profile-controls {
-  grid-column: 1 / -1;
-  justify-content: flex-end;
+.academic-profile-copy { grid-area: 2 / 2 / 3 / -1; align-self: center; }
+.academic-profile-copy h1 { font: 500 4rem/1.12 var(--display); }
+.resume-card:lang(zh) h1 { font-size: 3.5rem; font-weight: 700; }
+.academic-profile-name { font: 1.35rem/1.5 var(--display); color: var(--academic-muted); margin-top: 6px; }
+.academic-profile-controls { grid-area: 1 / 3; display: flex; align-items: center; }
+.academic-nav, .academic-profile-controls { margin-bottom: 34px; }
+.academic-nav {
+  grid-area: 1 / 1 / 2 / 3;
   display: flex;
-  flex-wrap: wrap;
+  gap: 26px;
   align-items: center;
-  gap: 0.5rem;
+  font-size: .9rem;
+  font-weight: 550;
 }
-
+.academic-nav a:hover, .profile-footer :is(button, a):hover { color: var(--academic-link); }
+.academic-page :focus-visible { outline: 2px solid var(--academic-link); outline-offset: 3px; }
 .academic-profile-controls > div {
   border: 0;
   padding: 0;
@@ -295,7 +283,8 @@ h1, h2 {
 .academic-contact-links {
   position: relative;
   display: flex;
-  grid-column: 1 / -1;
+  grid-area: 3 / 2 / 4 / -1;
+  margin-left: -7px;
   flex-wrap: wrap;
   gap: 0.25rem;
 }
@@ -349,415 +338,106 @@ h1, h2 {
   transform: none;
 }
 
-.resume-card[lang="en"] .academic-profile-copy h1 {
-  font-size: 2rem;
-}
-
-.academic-page :is(a, button):focus-visible {
-  outline: 2px solid var(--academic-link);
-  outline-offset: 4px;
-}
-
-.academic-content {
-  min-width: 0;
-  padding-top: 2rem;
-}
-
-.academic-content > section + section {
-  margin-top: 2.75rem;
-}
-
-.academic-interests {
-  margin-top: 0.8rem;
-  max-width: 46rem;
-  color: var(--academic-muted);
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.academic-interests span {
-  margin-right: 0.6rem;
-  color: var(--academic-ink);
-  font-weight: 650;
-}
-
-.academic-nav {
-  display: flex;
-  grid-column: 1 / -1;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
-  margin-top: 0;
-  border-top: 1px solid var(--academic-rule);
-  padding-top: 0.85rem;
-  font-size: 0.82rem;
-}
-
-.academic-nav a {
-  display: inline-flex;
-  min-height: 32px;
-  align-items: center;
-  color: var(--academic-link);
-  text-decoration: none;
-}
-
-.academic-nav a:hover,
-.academic-nav a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .academic-section {
-  scroll-margin-top: 5rem;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  row-gap: 26px;
+  border-top: 1px solid var(--academic-rule);
+  padding: 32px 0;
+  scroll-margin-top: 16px;
 }
-
-.academic-project-item,
-.academic-feature-project,
-#about {
-  scroll-margin-top: 5rem;
-}
-
+.academic-section > :not(h2) { grid-column: 2; min-width: 0; }
 .academic-section-title {
-  margin: 0 0 1rem;
-  border-bottom: 1px solid var(--academic-rule);
-  padding: 0 0 0.55rem;
-  color: var(--academic-ink);
-  font-family: Georgia, "Times New Roman", "Songti SC", serif;
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.35;
+  color: var(--academic-link);
+  font: 500 1.47rem/1.25 var(--display);
+  padding-right: 20px;
 }
-
-.academic-section.is-collapsed .academic-section-title {
-  margin-bottom: 0;
-}
-
+.resume-card:lang(zh) h2 { font-weight: 700; font-size: 1.27rem; }
+#news { padding: 21px 0; }
+#news h2 { grid-column: 1 / -1; padding: 0; }
 .academic-section-toggle {
   display: flex;
   width: 100%;
-  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
+  align-items: center;
   cursor: pointer;
 }
-
-.academic-section-toggle span:last-child {
-  color: var(--academic-muted, #94a3b8);
-  font-family: var(--font-jetbrains-mono), ui-sans-serif, sans-serif;
-  font-size: 0.95rem;
-  line-height: 1;
-}
-
-.academic-news-list {
-  display: grid;
-  gap: 0.7rem;
+.academic-section-toggle span:last-child { font: 1.3rem/1 var(--font-sans); }
+.academic-news-list { display: grid; gap: 16px; }
+.academic-news-list li { display: grid; grid-template-columns: 84px 1fr; font-size: .92rem; }
+.academic-page :is(.academic-news-list, .academic-education-coursework) a { color: var(--academic-link); text-decoration-color: currentColor; text-underline-offset: 4px; }
+.academic-page .academic-project-item {
+  border: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
   margin: 0;
-  padding: 0;
-  list-style: none;
 }
-
-.academic-news-list li {
-  display: grid;
-  grid-template-columns: 4.1rem minmax(0, 1fr);
-  gap: 0.85rem;
-  color: #475568;
-  font-size: 0.9rem;
-  line-height: 1.7;
+.academic-project-item > div:first-child { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+.academic-project-heading > div:first-child { flex-basis: 190px; }
+.academic-project-heading > div:last-child { min-width: 0; }
+.academic-project-item li { padding-left: 4px; margin-top: 10px; }
+.academic-project-item li::marker { color: var(--academic-link); }
+.academic-page .academic-education-layout h3, .academic-page .academic-project-item h3 {
+  color: var(--academic-ink);
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.5;
 }
-
-.academic-news-list time {
-  color: var(--academic-link);
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.76rem;
-  padding-top: 0.12rem;
-}
-
-.academic-project-list {
-  gap: 0;
-  margin-bottom: 0;
-}
-
-.academic-project-item,
-.academic-page .academic-feature-project {
-  border: 0;
-  border-bottom: 1px solid var(--academic-rule);
-  border-radius: 0;
-  background: transparent;
-  margin-bottom: 0;
-  padding: 1.5rem 0;
-  box-shadow: none;
-}
-
-.academic-project-item:first-child {
-  padding-top: 0.2rem;
-}
-
-.academic-project-item:hover,
-.academic-page .academic-feature-project:hover {
-  border-color: var(--academic-rule);
-  box-shadow: none;
-}
-
-.academic-project-item h3,
-.academic-page .academic-feature-project h3 {
-  font-family: var(--font-sans);
-  font-size: 1.12rem;
-}
-
-.academic-project-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.academic-project-heading > div:last-child {
-  grid-column: 1 / -1;
-}
-
-.academic-project-item > div:first-child,
-.academic-page .academic-feature-project > div:first-child {
-  margin-bottom: 0.6rem;
-}
-
-.academic-project-item > p,
-.academic-project-item ul,
-.academic-page .academic-feature-project ul {
-  color: #4f5d6e;
-  font-size: 0.88rem;
-  line-height: 1.75;
-}
-
-.academic-project-item .rounded-full,
-.academic-project-item .rounded-md,
-.academic-page .academic-feature-project a.rounded-md {
-  border-radius: 2px;
-}
-
-.academic-education-entry,
-.academic-award-entry {
-  border-bottom: 1px solid var(--academic-rule);
-  padding: 1.25rem 0;
-}
-
-.academic-education-entry:first-of-type {
-  padding-top: 0.25rem;
-}
-
-.academic-education-entry:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.academic-education-school {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  box-shadow: none;
-}
-
 .academic-education-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 20px;
   align-items: baseline;
-  gap: 0.6rem 1rem;
 }
-
-.academic-education-layout h3 {
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.academic-education-layout h3 span {
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-.academic-education-date {
+.academic-education-layout h3 span { font-size: .83rem; color: var(--academic-muted); }
+.academic-education-date, .academic-news-list time, .profile-footer time {
   color: var(--academic-muted);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font: .78rem/1.6 var(--font-mono);
   white-space: nowrap;
 }
-
-.academic-education-details,
-.academic-education-coursework {
-  grid-column: 1 / -1;
+.academic-education-details, .academic-education-coursework { grid-column: 1 / -1; margin: 0; }
+.academic-education-details, .academic-education-coursework,
+.academic-page .academic-project-item > p, .academic-page .academic-project-item ul {
   color: var(--academic-muted);
-  font-size: 0.85rem;
-  line-height: 1.8;
-}
-
-.academic-education-coursework {
-  font-size: 0.78rem;
-}
-
-.academic-education-entry .rounded-full {
-  border-radius: 50%;
-}
-
-.academic-award-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.45rem 1rem;
-}
-
-.academic-award-heading h3 {
-  color: var(--academic-ink);
-  font-size: 1rem;
-  font-weight: 650;
-  line-height: 1.55;
-}
-
-.academic-award-result {
-  color: var(--academic-link);
-  font-size: 0.82rem;
-  font-weight: 650;
-}
-
-.academic-award-meta {
-  margin: 0.35rem 0;
-  color: var(--academic-muted);
-  font-size: 0.8rem;
-}
-
-.academic-award-description {
-  color: #4f5d6e;
-  font-size: 0.9rem;
+  font-size: .94rem;
   line-height: 1.75;
 }
-
-.academic-resource-links {
+.profile-footer {
+  border-top: 1px solid var(--academic-rule);
   display: flex;
+  gap: 4px 22px;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 0.6rem;
-  font-size: 0.82rem;
+  padding: 22px 0 36px;
+  color: var(--academic-muted);
+  font-size: .8rem;
 }
-
-.academic-resource-links a {
-  color: var(--academic-link);
-  text-decoration: none;
+.profile-footer > a { margin-left: auto; }
+.profile-footer button { cursor: pointer; }
+@media (max-width: 759px) {
+  .academic-profile-header { grid-template-columns: 106px minmax(0, 1fr) auto; padding: 12px 0 20px; }
+  .academic-nav, .academic-profile-controls { margin-bottom: 22px; }
+  .academic-nav { gap: 14px; font-size: .8rem; }
+  .academic-portrait { grid-area: 2 / 1; width: 88px; }
+  .academic-page .academic-profile-copy h1 { font-size: 2.1rem; }
+  .academic-profile-name { font-size: 1.1rem; }
+  .academic-contact-links { grid-area: 3 / 1 / 4 / -1; margin-top: 14px; }
+  .academic-section { grid-template-columns: minmax(0, 1fr); row-gap: 18px; padding: 24px 0; }
+  .academic-section > :not(h2) { grid-column: 1; }
+  .academic-education-layout { grid-template-columns: 1fr; }
+  .academic-education-date { grid-row: 2; }
+  .profile-footer > a { margin-left: 0; }
+  .academic-page .academic-education-layout h3 { font-size: 1.05rem; }
 }
-
-.academic-resource-links a:hover {
-  text-decoration: underline;
+@media (max-width: 430px) {
+  .academic-profile-header { grid-template-rows: auto 1fr auto auto; }
+  .academic-profile-controls { grid-area: 1 / 1 / 2 / -1; justify-self: end; margin-bottom: 12px; }
+  .academic-nav { grid-area: 4 / 1 / 5 / -1; gap: 24px; margin: 14px 0 0; }
 }
-
-.dark .academic-page {
-  --academic-ink: #edf2f8;
-  --academic-muted: #9eacbd;
-  --academic-rule: #343c47;
-  --academic-link: #9bbce9;
-  --academic-paper: #17191d;
-  color: var(--academic-ink);
+@media (max-width: 385px) {
+  .academic-page .academic-profile-copy h1 { font-size: 1.75rem; }
 }
-
-.dark .academic-page .resume-card,
-.dark .academic-page .academic-profile-header {
-  background: #17191d;
-}
-
-.dark .academic-news-list li,
-.dark .academic-project-item > p,
-.dark .academic-project-item ul,
-.dark .academic-page .academic-feature-project ul,
-.dark .academic-award-description {
-  color: #c0c9d4;
-}
-
-@media (min-width: 960px) {
-  .academic-page .resume-card {
-    display: grid;
-    grid-template-columns: 216px minmax(0, 1fr);
-    align-items: start;
-    gap: 3rem;
-    padding: 2.5rem;
-  }
-
-  .academic-profile-header {
-    position: sticky;
-    top: 5.5rem;
-    display: block;
-    border: 0;
-    padding: 0;
-  }
-
-  .academic-profile-identity {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.4rem;
-  }
-
-  .academic-portrait {
-    width: 112px;
-  }
-
-  .academic-profile-controls {
-    margin-top: 1rem;
-  }
-
-  .academic-contact-links {
-    margin-top: 1.15rem;
-  }
-
-  .academic-nav {
-    margin-top: 1.5rem;
-  }
-
-  .academic-content {
-    padding-top: 0;
-  }
-}
-
-@media (max-width: 640px) {
-  .academic-page .resume-card {
-    padding: 1.25rem;
-  }
-
-  .academic-profile-header {
-    gap: 1rem;
-  }
-
-  .academic-profile-controls {
-    grid-column: 1 / -1;
-  }
-
-  .academic-profile-copy h1 {
-    font-size: 2rem;
-  }
-
-  .academic-education-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.4rem;
-  }
-
-  .academic-education-date {
-    grid-row: 2;
-  }
-
-  .academic-news-list li {
-    grid-template-columns: 3.6rem minmax(0, 1fr);
-    gap: 0.6rem;
-  }
-
-  .academic-profile-copy {
-    width: 100%;
-  }
-
-  .academic-nav {
-    gap: 0.5rem 1rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .academic-page *,
   .academic-page *::before,
