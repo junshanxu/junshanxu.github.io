@@ -10,52 +10,11 @@ import OpenSourceProjects from './OpenSourceProjects';
 import ScrollProgress from './ScrollProgress';
 import WeChatContact from './WeChatContact';
 import { useResumeLanguage } from './language';
-import { PERSON_SCHEMA, SITE_LAST_UPDATED } from './site';
+import { BILIBILI_URL, PERSON_SCHEMA, SITE_LAST_UPDATED } from './site';
 import VisitorBadge from './VisitorBadge';
-import { coreLanguages, education, news } from '@/data/resume-content.mjs';
+import { education, news, projects, research } from '@/data/resume-content.mjs';
 
 type IconProps = { className?: string };
-
-type TechItem = {
-  name: string;
-  icon: string;
-  invertDark?: boolean;
-};
-
-type TechGroup = {
-  title: string;
-  items: TechItem[];
-  featured?: boolean;
-};
-
-const TECH_GROUPS: TechGroup[] = [
-  {
-    title: 'Core Languages',
-    featured: true,
-    items: coreLanguages.map((name) => ({
-      name,
-      icon: `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name.toLowerCase()}/${name.toLowerCase()}-${name === 'Go' ? 'original-wordmark' : 'original'}.svg`,
-    })),
-  },
-];
-
-const TechBadge = ({ name, icon, invertDark }: TechItem) => (
-  <li className="group/list-item">
-    <span className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 transition-colors duration-200 hover:border-blue-200 hover:bg-slate-50 dark:border-neutral-700 dark:bg-[#1b1b1a] dark:hover:border-blue-800 dark:hover:bg-[#242423]">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={icon}
-        alt={name}
-        width={20}
-        height={20}
-        loading="lazy"
-        decoding="async"
-        className={`h-5 w-5 ${invertDark ? 'dark:invert' : ''}`}
-      />
-      <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{name}</span>
-    </span>
-  </li>
-);
 
 const MailIcon = ({ className = 'w-4 h-4' }: IconProps) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
@@ -74,12 +33,6 @@ const ModelScopeIcon = ({ className = 'w-4 h-4' }: IconProps) => (
   // ModelScope's favicon is served by its official domain/CDN.
   // eslint-disable-next-line @next/next/no-img-element
   <img src="https://modelscope.cn/favicon.ico" alt="" className={`${className} object-contain`} aria-hidden="true" />
-);
-
-const KaggleIcon = ({ className = 'w-4 h-4' }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-    <path d="M7 3v18M17 8l-10 8m4-3 7 8" />
-  </svg>
 );
 
 const XIcon = ({ className = 'w-4 h-4' }: IconProps) => (
@@ -186,6 +139,15 @@ const NewsSection = ({ zh }: { zh: boolean }) => {
   );
 };
 
+function WorkSummary({ item, zh }: { item: typeof research[number]; zh: boolean }) {
+  return (
+    <article id={item.id} className="academic-project-item">
+      <h3 className="mb-2 font-bold">{zh ? item.titleZh : item.titleEn}</h3>
+      <p>{zh ? item.summaryZh : item.summaryEn}</p>
+    </article>
+  );
+}
+
 export default function Resume() {
   const language = useResumeLanguage();
   const zh = language === 'zh';
@@ -254,29 +216,6 @@ export default function Resume() {
                         <GithubIcon className="h-5 w-5" />
                       </a>
                       <a
-                        href="https://www.kaggle.com/yuaiccc"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="academic-kaggle-link"
-                        aria-label={zh ? '打开我的 Kaggle 主页' : 'Open my Kaggle profile'}
-                        title="Kaggle · yuaiccc"
-                      >
-                        <KaggleIcon className="h-5 w-5 text-[#20beff]" />
-                      </a>
-                      <a
-                        href="https://orcid.org/0009-0008-1042-8314"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#a6ce39] transition hover:bg-slate-100 dark:hover:bg-neutral-900"
-                        aria-label="ORCID: 0009-0008-1042-8314"
-                        title="ORCID: 0009-0008-1042-8314"
-                      >
-                        <svg viewBox="0 0 24 24" className="h-5 w-5 text-[#a6ce39]" aria-hidden="true">
-                          <circle cx="12" cy="12" r="12" fill="currentColor" />
-                          <text x="5.2" y="16.6" fill="white" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="700">iD</text>
-                        </svg>
-                      </a>
-                      <a
                         href="https://x.com/Hakikeioak"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -296,6 +235,20 @@ export default function Resume() {
                       >
                         <ModelScopeIcon className="h-5 w-5 text-[#1677ff]" />
                       </a>
+                      <a
+                        href={BILIBILI_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg transition hover:bg-slate-100 dark:hover:bg-neutral-900"
+                        aria-label={zh ? '打开我的 B 站主页' : 'Open my Bilibili profile'}
+                        title={zh ? '打开我的 B 站主页' : 'Open my Bilibili profile'}
+                      >
+                        <svg aria-hidden="true" className="h-5 w-5 text-[#fb7299]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                          <path d="m7 3 3 3m7-3-3 3" />
+                          <rect x="2" y="6.5" width="20" height="14.5" rx="4" />
+                          <path d="M8 12v3m8-3v3" />
+                        </svg>
+                      </a>
                       <div className="academic-contact-tools">
                         <WeChatContact />
                         <FeishuContact />
@@ -305,8 +258,8 @@ export default function Resume() {
               {[
                 ['education', zh ? '教育' : 'Education'],
                 ['news', zh ? '动态' : 'News'],
+                ['research', zh ? '研究' : 'Research'],
                 ['projects', zh ? '项目' : 'Projects'],
-                ['skills', zh ? '技能' : 'Skills'],
               ].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
             </nav>
           </header>
@@ -316,31 +269,16 @@ export default function Resume() {
 
             <NewsSection zh={zh} />
 
+            <section id="research" className="academic-section">
+              <h2 className="academic-section-title">{zh ? '研究' : 'Research'}</h2>
+              {research.map(item => <WorkSummary key={item.id} item={item} zh={zh} />)}
+            </section>
+
             <section id="projects" className="academic-section academic-projects">
               <h2 className="academic-section-title">{zh ? '项目与开源' : 'Selected Projects'}</h2>
               <OpenSourceProjects />
+              <WorkSummary item={{ id: 'project-gpu', ...projects.gpu }} zh={zh} />
             </section>
-            <section id="skills" className="academic-section animate-fade-in-up delay-300">
-              <h2 className="academic-section-title">{zh ? '技能' : 'Skills'}</h2>
-              <div className="academic-skills space-y-4 rounded-lg border border-gray-200 bg-slate-50 p-5 dark:border-neutral-800 dark:bg-[#17191d]">
-                {TECH_GROUPS.map((group) => (
-                  <div
-                    key={group.title}
-                    className={`space-y-3 rounded-lg p-3 ${group.featured ? 'border border-blue-200 bg-blue-50/70 dark:border-blue-900/70 dark:bg-[#141413]' : ''}`}
-                  >
-                    <h3 className={`text-xs uppercase tracking-[0.14em] font-mono ${group.featured ? 'font-bold text-blue-600 dark:text-blue-300' : 'font-semibold text-gray-500 dark:text-gray-400'}`}>
-                      {zh ? ({ 'Core Languages': '主要语言', 'AI & CS': 'AI 与计算机科学', Engineering: '工程开发', 'Backend & Data': '后端与数据', 'DevOps & Tools': 'DevOps 与工具' }[group.title] ?? group.title) : group.title}
-                    </h3>
-                    <ul className="flex flex-wrap gap-3" aria-label={group.title}>
-                      {group.items.map((item) => (
-                        <TechBadge key={item.name} {...item} />
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </section>
-
             <footer className="mt-8 border-t border-gray-200 pt-4 pb-2 text-sm text-gray-400 dark:border-neutral-800">
               <details hidden={!footerExpanded} className="text-center text-xs text-slate-500 dark:text-slate-400">
                 <summary className="mx-auto w-fit cursor-pointer rounded-md px-3 py-2 hover:bg-slate-100 dark:hover:bg-neutral-900">
@@ -391,6 +329,15 @@ export default function Resume() {
                 </button>
               </div>
               )}
+              <a
+                href="https://beian.miit.gov.cn/"
+                target="_blank"
+                rel="noopener noreferrer"
+                lang="zh-CN"
+                className="mx-auto mt-2 block w-fit text-xs text-slate-500 hover:underline dark:text-slate-400"
+              >
+                赣ICP备2026019236号-3
+              </a>
             </footer>
           </main>
         </div>

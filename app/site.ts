@@ -2,6 +2,7 @@ import { profile } from '@/data/resume-content.mjs';
 
 export const SITE_URL = 'https://xj3.tech';
 export const SITE_NAME = profile.siteTitle;
+export const BILIBILI_URL = 'https://space.bilibili.com/10416555';
 export const SITE_LAST_UPDATED = profile.updatedAt;
 export const SITE_DESCRIPTION = profile.descriptionZh;
 
@@ -80,8 +81,8 @@ export const PERSON_SCHEMA = {
   sameAs: [
     SITE_URL,
     'https://github.com/junshanxu',
-    'https://www.kaggle.com/yuaiccc',
     'https://modelscope.cn/profile/yuaiccc',
+    BILIBILI_URL,
     'https://x.com/Hakikeioak',
   ],
 };

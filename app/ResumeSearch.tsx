@@ -87,29 +87,27 @@ function useTypewriter(lang: SearchLanguage, active: boolean): string {
 }
 
 const CATEGORY_STYLES: Record<string, string> = {
+  Research: 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300',
   'Selected Project': 'bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
   'Open Source': 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
   Experience: 'bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
   Education: 'bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
-  Capability: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  Language: 'bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
   News: 'bg-sky-50 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300',
 };
 
 const CATEGORY_LABEL_ZH: Record<string, string> = {
+  Research: '研究',
   'Selected Project': '精选项目',
   'Open Source': '开源',
   Experience: '经历',
   Education: '教育',
-  Capability: '能力',
-  Language: '语言',
   News: '动态',
 };
 
 // UI copy, keyed by language.
 const COPY = {
   en: {
-    placeholder: 'Search projects, skills, and experience…',
+    placeholder: 'Search projects and experience…',
     ariaLabel: 'Search resume content',
     searching: 'Searching…',
     searchFailed: 'Search failed.',
@@ -117,7 +115,7 @@ const COPY = {
     noMatches: (q: string) => `No matches for “${q}”.`,
   },
   zh: {
-    placeholder: '搜索项目、技能与经历…',
+    placeholder: '搜索项目与经历…',
     ariaLabel: '搜索简历内容',
     searching: '搜索中…',
     searchFailed: '搜索失败。',

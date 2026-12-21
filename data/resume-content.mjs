@@ -36,7 +36,33 @@ export const education = {
   },
 };
 
+export const research = [
+  {
+    id: 'streaming-video',
+    titleZh: '流式视频理解与评测',
+    titleEn: 'Streaming Video Understanding and Evaluation',
+    summaryZh: '多模态大模型 · 评测偏差 · 实验设计',
+    summaryEn: 'Multimodal LLMs · Evaluation bias · Experimental design',
+  },
+  {
+    id: 'looped-transformer',
+    titleZh: 'Looped Transformer 机制研究',
+    titleEn: 'Mechanisms of Looped Transformers',
+    summaryZh: '模型内部机制 · 参数高效微调 · 消融实验',
+    summaryEn: 'Model internals · Parameter-efficient fine-tuning · Ablation studies',
+  },
+];
+
 export const projects = {
+  gpu: {
+    titleZh: '多实例 GPU 管理平台',
+    titleEn: 'Multi-Instance GPU Management Platform',
+    summaryZh: 'AI 基础设施 · 资源监控 · 远程调度',
+    summaryEn: 'AI infrastructure · Resource monitoring · Remote scheduling',
+    tech: 'GPU',
+    pointsZh: [],
+    pointsEn: [],
+  },
   cindy: {
     titleZh: 'TapTap / Cindy',
     titleEn: 'TapTap / Cindy',
