@@ -1,5 +1,7 @@
 'use client';
 
+import '@fontsource/merriweather/latin-400.css';
+import '@fontsource/merriweather/latin-700.css';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import AcademicRankValue from './AcademicRankValue';
@@ -151,7 +153,7 @@ export default function Resume() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }}
       />
       <ScrollProgress />
-      <div className="academic-page min-h-screen font-sans">
+      <div className="academic-page min-h-screen">
         <div
           lang={language === 'en' ? 'en' : 'zh-CN'}
           className="resume-card relative mx-auto"

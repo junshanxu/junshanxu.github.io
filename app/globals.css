@@ -202,7 +202,8 @@ h1, h2 {
   --academic-rule: #d5dfdc;
   --academic-link: #007363;
   --rail: 198px;
-  --display: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --display: "Source Han Serif", "Merriweather", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font-family: var(--display);
   background: #fbfcfb;
   color: var(--academic-ink);
   padding: 0 5%;
@@ -393,7 +394,7 @@ h1, h2 {
 .academic-education-layout h3 span { font-size: .83rem; color: var(--academic-muted); }
 .academic-education-date, .academic-news-list time, .profile-footer time {
   color: var(--academic-muted);
-  font: .78rem/1.6 var(--font-mono);
+  font: .78rem/1.6 var(--display);
   white-space: nowrap;
 }
 .academic-education-details, .academic-education-coursework { grid-column: 1 / -1; margin: 0; }
