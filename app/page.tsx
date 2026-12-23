@@ -166,7 +166,7 @@ export default function Resume() {
                   onContextMenu={(event) => event.preventDefault()}
                 >
                   <Image
-                    src="/profile.jpg"
+                    src="/profile-520.webp"
                     alt="Xu Junshan"
                     fill
                     sizes="(min-width: 760px) 130px, 88px"
