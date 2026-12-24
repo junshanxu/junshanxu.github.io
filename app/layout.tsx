@@ -126,7 +126,7 @@ export default function RootLayout({
           {JSON.stringify(PROFILE_PAGE_SCHEMA)}
         </Script>
         {children}
-        <Analytics />
+        {process.env.STATIC_EXPORT !== '1' && <Analytics />}
       </body>
     </html>
   );

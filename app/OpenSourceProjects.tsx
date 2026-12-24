@@ -70,7 +70,7 @@ const useRepositoryMetrics = () => {
       if (document.visibilityState === 'hidden') return;
       const ids = Object.keys(PROJECT_REPOSITORIES) as ProjectId[];
       try {
-        const response = await fetch('/api/github/metrics', {
+        const response = await fetch('/api/github/metrics/', {
           signal: controller.signal,
           cache: 'no-store',
         });

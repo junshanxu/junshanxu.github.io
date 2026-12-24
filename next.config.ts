@@ -9,6 +9,14 @@ const isStaticExport = process.env.STATIC_EXPORT === '1';
 const nextConfig: NextConfig = {
   ...(isStaticExport ? { output: 'export' } : {}),
   trailingSlash: true,
+  ...(!isStaticExport && {
+    async headers() {
+      return [{
+        source: '/',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate, no-transform' }],
+      }];
+    },
+  }),
   images: {
     unoptimized: true,
   },
